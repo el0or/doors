@@ -1,0 +1,12 @@
+{
+  "name": "door-theme",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "sass --load-path=assets/scss assets/scss/main.scss assets/css/main.css --embed-source-map --source-map-urls=absolute --watch",
+    "build": "sass --load-path=assets/scss assets/scss/main.scss assets/css/main.css --no-source-map --style=compressed"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

@@ -1,0 +1,26 @@
+# Игнорировать конкретный файл
+wp-content/debug.log
+
+# Игнорировать все файлы и папки
+/*
+
+# Исключить из игнорирования нужные файлы и папки
+!.gitignore
+!README
+!database/
+!wp-content/
+
+# Игнорировать зависимости
+/node_modules/
+
+# Игнорировать файлы и папки IDE
+.vscode/
+.idea/
+
+# Игнорируем артефакты темы door-theme
+wp-content/themes/door-theme/node_modules/
+wp-content/themes/door-theme/assets/css/*.map
+wp-content/themes/door-theme/.yarn/
+wp-content/themes/door-theme/.DS_Store
+wp-content/themes/door-theme/dist/*.map
+

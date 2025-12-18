@@ -1,0 +1,31 @@
+
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "primary", "color": "#0ea5e9", "name": "Primary" },
+        { "slug": "neutral", "color": "#0f172a", "name": "Neutral" },
+        { "slug": "muted", "color": "#64748b", "name": "Muted" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "fontFamily": "Inter, system-ui, sans-serif", "name": "Inter", "slug": "inter" }
+      ],
+      "lineHeight": true
+    },
+    "spacing": {
+      "units": ["px", "rem", "%"],
+      "blockGap": "1.2rem"
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter)",
+      "lineHeight": "1.6"
+    },
+    "color": { "text": "#0f172a" }
+  }
+}
