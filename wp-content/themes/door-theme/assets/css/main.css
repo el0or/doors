@@ -1,10 +1,25 @@
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
+.section-footer {
+  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
 }
-
+.section-footer .top-footer {
+  display: flex;
+  width: 100vw;
+  background-color: #F6ECD7;
+}
+.section-footer .bottom-footer {
+  display: flex;
+  flex-direction: row;
+  height: 57px;
+  width: 100vw;
+  background-color: #F8F9FD;
+  align-items: center;
+}
+.section-footer .bottom-footer-left {
+  font-size: 24px;
+}
 @font-face {
   font-family: "Inter";
   src: url("../fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
@@ -44,5 +59,37 @@ html, body {
   font-style: normal;
   font-display: swap;
 }
+* {
+  box-sizing: inherit;
+}
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_variables.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAMA;EACI;EACA;EACA;EACA,aCmBS;;;ADbb;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */
+html {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  padding: 0;
+}
+
+a, summary {
+  text-decoration: none;
+  cursor: pointer;
+  color: #000;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_variables.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAEA;EACI,aC+Be;ED9Bf;EACA;EACA;;AAIA;EACI;EACA;EACA,kBCOO;;ADGX;EACI;EACA;EACA;EACA;EACA,kBCrBA;EDsBA;;AAEJ;EACI;;AEvBR;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA,ODzEI;;;AC4ER;EACI;EACA;EACA%22,%22file%22:%22main.css%22%7D */

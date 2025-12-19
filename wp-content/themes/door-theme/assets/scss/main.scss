@@ -4,13 +4,6 @@
 @use '_components/header';
 @use '_components/footer';
 
-html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    font-family: variables.$font-inter;             
-}
-
 
 
 // 1. Inter (Variable Font)
@@ -61,3 +54,38 @@ html, body {
     font-style: normal;
     font-display: swap;
 }
+
+
+
+// Globals
+* { box-sizing: inherit; }
+
+html{
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+    padding: 0;
+}
+
+a, summary {
+    text-decoration: none;
+    cursor: pointer;
+    color: variables.$black;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
