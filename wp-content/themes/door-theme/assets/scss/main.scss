@@ -80,7 +80,6 @@ h1, h2, h3, h4, h5, h6, p {
 a, summary {
     text-decoration: none;
     cursor: pointer;
-    color: variables.$black;
 }
 
 button {
@@ -88,4 +87,15 @@ button {
     background: none;
     cursor: pointer;
 }
+
+//  Sugar
+h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, textarea, select, option, span, strong, em, mark, code, kbd, samp, var, sub, sup {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+// Example - font-family: variables.$font-nunito-sans;   in your section
+
 
