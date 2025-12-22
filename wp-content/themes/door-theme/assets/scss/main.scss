@@ -4,8 +4,98 @@
 @use '_components/header';
 @use '_components/footer';
 
+
+
+// 1. Inter (Variable Font)
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+
+// 2. Lato (Статический Regular)
+@font-face {
+    font-family: 'Lato';
+    src: url('../fonts/Lato/Lato-Regular.ttf') format('truetype');
+    font-weight: 400; 
+    font-style: normal;
+    font-display: swap;
+}
+
+// 3. Noto Sans (Variable Font)
+@font-face {
+    font-family: 'Noto Sans';
+    src: url('../fonts/Noto_Sans/NotoSans-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;  
+    font-stretch: 75% 125%;  
+    font-style: normal;
+    font-display: swap;
+}
+
+// 4. Nunito Sans (Variable Font с оптическим размером)
+@font-face {
+    font-family: 'Nunito Sans';
+    src: url('../fonts/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf') format('truetype');
+    font-weight: 200 1000;  
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+
+// 5. Roboto (Variable Font)
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;  
+    font-stretch: 75% 125%; 
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+// Globals
+* { box-sizing: inherit; }
+
+html{
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 html, body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
 }
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+    padding: 0;
+}
+
+a, summary {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+//  Sugar
+h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, textarea, select, option, span, strong, em, mark, code, kbd, samp, var, sub, sup {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+// Example - font-family: variables.$font-nunito-sans;   in your section
+
+

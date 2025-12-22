@@ -5,7 +5,6 @@ wp-content/debug.log
 /*
 
 # Исключить из игнорирования нужные файлы и папки
-!.gitignore
 !README
 !database/
 !wp-content/
@@ -24,3 +23,8 @@ wp-content/themes/door-theme/.yarn/
 wp-content/themes/door-theme/.DS_Store
 wp-content/themes/door-theme/dist/*.map
 
+# Игнорировать yarn.lock файлы
+.yarn.lock
+yarn.lock
+wp-content/themes/door-theme/.yarn.lock
+wp-content/themes/door-theme/yarn.lock
