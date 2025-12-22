@@ -1,4 +1,3 @@
-
 <?php
 if ( ! defined('ABSPATH') ) { exit; }
 
@@ -26,3 +25,10 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 require_once get_template_directory() . '/inc/shortcodes.php';
+
+function rmn_custom_mime_types( $mimes ) {
+    // Новый mime тип
+    $mimes['svg'] = 'image/svg+xml';
+    return $mimes;
+}
+add_filter( 'upload_mimes', 'rmn_custom_mime_types' );
