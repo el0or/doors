@@ -8,7 +8,7 @@
 </head>
 <body <?php body_class(); ?>>
 
-<header class="header">
+<header class="section_header">
     <!-- Мобильный header -->
     <input type="checkbox" id="catalog-toggle" hidden />
     
