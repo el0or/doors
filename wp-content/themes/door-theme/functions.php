@@ -1,4 +1,3 @@
-
 <?php
 if ( ! defined('ABSPATH') ) { exit; }
 
@@ -11,7 +10,10 @@ add_action('after_setup_theme', function () {
   add_theme_support('post-thumbnails');
   add_theme_support('html5', ['search-form','gallery','caption','comment-list','comment-form']);
   register_nav_menus([
-    'primary' => __('Primary Menu', 'door')
+    'primary' => __('Primary Menu', 'door'),
+
+    'catalog' => __('Сatalog', 'door'),
+    'info'    => __('Info', 'door')
   ]);
 });
 
@@ -24,5 +26,13 @@ add_action('wp_enqueue_scripts', function () {
 
   wp_enqueue_script('door-main', $dist_js, [], DOOR_VERSION, true);
 });
+
+// Footer menu styles
+add_filter('nav_menu_link_attributes', function($atts, $item, $args) {
+    if (isset($args->theme_location) && in_array($args->theme_location, ['catalog', 'info'])) {
+        $atts['class'] = isset($atts['class']) ? $atts['class'] . ' mid-link' : 'mid-link';
+    }
+    return $atts;
+}, 10, 3);
 
 require_once get_template_directory() . '/inc/shortcodes.php';
