@@ -8,7 +8,7 @@
 .section-footer .top-footer {
   display: flex;
   width: 100vw;
-  background-color: #F6ECD7;
+  background-color: #FDF7EA;
   padding: 46px 80px 30px 46px;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -511,6 +511,100 @@
   border-radius: 15px;
 }
 
+.section-our-advantages {
+  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
+  padding: 30px 30px 30px 80px;
+  background-color: #FDF7EA;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+@media (max-width: 500px) {
+  .section-our-advantages {
+    padding: 37px 20px;
+  }
+}
+.section-our-advantages .title {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 700;
+  font-size: 6.6vw;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .title {
+    display: none;
+  }
+}
+.section-our-advantages .cont {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 830px) {
+  .section-our-advantages .cont {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.section-our-advantages .img-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-our-advantages .img-cont img {
+  max-width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1/1.2;
+}
+@media (max-width: 830px) {
+  .section-our-advantages .img-cont img {
+    width: auto;
+    height: 305px;
+    max-width: none;
+  }
+}
+.section-our-advantages .cards-cont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 20px;
+  overflow: hidden;
+  max-height: 320px;
+}
+.section-our-advantages .card {
+  padding: 24px 24px 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-height: 150px;
+  gap: 20px;
+  border-radius: 14px;
+  background-color: white;
+  border-left: 6px solid #D2A439;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .card-none {
+    display: none;
+  }
+}
+.section-our-advantages .number {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px 50px 50px 0;
+  background-color: #3F3111;
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+.section-our-advantages .text {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("../fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
@@ -591,4 +685,4 @@ h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, te
   color: inherit;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_var.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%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%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_var.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/our_advantages.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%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EAJJ;IAKQ;IACA;;;AAIR;EACI;EACA;EACA;;AACA;EACI;EACA;EACA;;AACA;EAJJ;IAKQ;IACA;IACA;;;AAKZ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBFjEA;EEkEA;;AAIA;EADJ;IAEQ;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBFpEA;EEqEA,OFnFA;EEoFA;EACA;;AAGJ;EACI;EACA;EACA;;;ACjFR;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA;;;AAIJ;EACI;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */
