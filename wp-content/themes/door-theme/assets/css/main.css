@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .section-footer {
   font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
   display: flex;
@@ -9,14 +10,14 @@
   display: flex;
   width: 100vw;
   background-color: #FDF7EA;
-  padding: 46px 80px 30px 46px;
+  padding: 2.396vw 4.167vw 1.563vw 2.396vw;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4vw;
 }
 @media (max-width: 650px) {
   .section-footer .top-footer {
-    padding: 25px 20px 33px 15px;
+    padding: 3.846vw 25px 5.077vw 3vw;
   }
 }
 .section-footer .container {
@@ -29,76 +30,72 @@
 @media (max-width: 650px) {
   .section-footer .container {
     justify-content: start;
-    gap: 5px;
     width: calc(50% - 15px);
   }
 }
-.section-footer .left {
-  max-width: 215px;
+.section-footer .left, .section-footer .mid {
+  max-width: 250px;
+}
+.section-footer .right {
+  max-width: 280px;
+  gap: 1.146vw;
+}
+@media (max-width: 650px) {
+  .section-footer .right {
+    gap: 1.538vw;
+  }
 }
 .section-footer .cat-pad {
-  padding-left: 25px;
+  padding-left: 1.302vw;
 }
 @media (max-width: 650px) {
   .section-footer .cat-pad {
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-top: 3.077vw;
+    margin-bottom: 3.077vw;
     padding: 0;
   }
 }
 @media (max-width: 650px) {
   .section-footer .inf-mar {
-    margin-top: 10px;
-    margin-bottom: 3px;
-  }
-}
-.section-footer .mid {
-  max-width: 220px;
-}
-.section-footer .right {
-  max-width: 265px;
-  gap: 22px;
-}
-@media (max-width: 650px) {
-  .section-footer .right {
-    gap: 10px;
+    margin-top: 1.538vw;
+    margin-bottom: 0.462vw;
   }
 }
 .section-footer .title {
   margin-bottom: 10px;
-  font-size: 40px;
-  font-weight: 800;
+  font-size: 3.2vw;
+  font-weight: 700;
   font-family: "Inter", Arial, Helvetica, sans-serif;
 }
 @media (max-width: 650px) {
   .section-footer .title {
-    font-size: 20px;
+    font-size: 4.5vw;
     font-weight: 600;
   }
 }
 .section-footer .sub-title {
   font-weight: 800;
-  font-style: 14px;
+  font-size: 1.2vw;
   line-height: 20px;
   text-transform: uppercase;
 }
 @media (max-width: 650px) {
   .section-footer .sub-title {
-    font-size: 10px;
+    font-size: 2.4vw;
   }
 }
 .section-footer .trio-content {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 1.1vw;
+  line-height: 1.5vw;
   font-weight: 500;
 }
 @media (max-width: 650px) {
   .section-footer .trio-content {
     gap: 10px;
-    font-size: 10px;
+    font-size: 1.6vw;
   }
 }
 .section-footer .content {
@@ -108,6 +105,7 @@
 }
 .section-footer .info {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 .section-footer .info a {
@@ -115,17 +113,17 @@
 }
 @media (max-width: 650px) {
   .section-footer .info img {
-    width: 16px;
+    width: 2.5vw;
   }
 }
 .section-footer .phone {
-  font-size: 19px;
-  line-height: 110%;
+  font-size: 1vw;
+  line-height: 1.1;
   font-weight: 700;
 }
 @media (max-width: 650px) {
   .section-footer .phone {
-    font-size: 14px;
+    font-size: 2.2vw;
   }
 }
 .section-footer .messenger {
@@ -143,39 +141,45 @@
   align-items: center;
   justify-content: center;
 }
+@media (max-width: 650px) {
+  .section-footer .mess-link {
+    height: 30px;
+    width: 30px;
+  }
+}
 .section-footer .middle-sub-title {
   line-height: 20px;
-  font-size: 20px;
+  font-size: 1.5vw;
   font-weight: 800;
   text-transform: uppercase;
 }
 @media (max-width: 650px) {
   .section-footer .middle-sub-title {
-    font-size: 12px;
+    font-size: 2.5vw;
   }
 }
 .section-footer .mid-content {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 0.781vw;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 @media (max-width: 650px) {
   .section-footer .mid-content {
-    gap: 6px;
+    gap: 0.923vw;
   }
 }
 .section-footer .mid-link {
-  font-size: 12px;
+  font-size: 0.9vw;
   line-height: 20px;
   text-transform: uppercase;
   font-weight: 800;
 }
 @media (max-width: 650px) {
   .section-footer .mid-link {
-    font-size: 8px;
+    font-size: 2vw;
   }
 }
 .section-footer .search-container {
@@ -194,11 +198,10 @@
 }
 @media (max-width: 650px) {
   .section-footer .search-container input[type=search] {
-    padding: 5px 8px 5px 36px;
+    padding: 5px 8px 5px 28px;
   }
   .section-footer .search-container input[type=search]::placeholder {
     font-size: 12px;
-    vertical-align: middle;
   }
 }
 .section-footer .search-container .search-icon {
@@ -217,38 +220,38 @@
 }
 @media (max-width: 650px) {
   .section-footer .search-container .search-icon {
-    left: 12px;
+    left: 8px;
   }
 }
 .section-footer .pay-container {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 1vw;
   align-items: center;
   background-color: white;
   border-radius: 10px;
-  padding: 30px;
-  margin-bottom: 8px;
+  padding: 2vw;
+  margin-bottom: 0.417vw;
 }
 @media (max-width: 650px) {
   .section-footer .pay-container {
-    padding: 10px 10px 7px 10px;
-    gap: 15px;
+    padding: 4vw 4vw 3.5vw 4vw;
+    gap: 3.5vw;
   }
 }
 .section-footer .cards {
   display: flex;
-  gap: 14px;
+  gap: 0.729vw;
 }
 @media (max-width: 650px) {
   .section-footer .cards {
-    gap: 10px;
+    gap: 1.538vw;
   }
 }
 @media (max-width: 650px) {
   .section-footer .cards img {
     width: 100%;
-    min-width: 20px;
+    min-width: 15px;
   }
 }
 @media (max-width: 650px) {
@@ -319,18 +322,124 @@
   }
 }
 
+.section-our-advantages {
+  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
+  padding: 2.5vw 2.5vw 5vw 2.5vw;
+  background-color: #FDF7EA;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vw;
+}
+.section-our-advantages .title {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 700;
+  font-size: 6.6vw;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .title {
+    display: none;
+  }
+}
+.section-our-advantages .cont {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  gap: 2vw;
+}
+@media (max-width: 830px) {
+  .section-our-advantages .cont {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.section-our-advantages .img-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-our-advantages .img-cont img {
+  max-width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1/1.2;
+}
+@media (max-width: 830px) {
+  .section-our-advantages .img-cont img {
+    width: auto;
+    height: 305px;
+    max-width: none;
+  }
+}
+.section-our-advantages .cards-cont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 2vw;
+  overflow: hidden;
+  max-height: 28.5vw;
+}
+.section-our-advantages .card {
+  padding: 2vw 2vw 4vw 2.5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2vw;
+  border-radius: 14px;
+  background-color: white;
+  border-left: 6px solid #D2A439;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .card {
+    padding: 4vw 4vw 6vw 4.5vw;
+    gap: 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .section-our-advantages .card-none {
+    display: none;
+  }
+}
+.section-our-advantages .number {
+  height: 2.8vw;
+  width: 2.8vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px 50px 50px 0;
+  background-color: #3F3111;
+  color: white;
+  font-size: 1.5vw;
+  font-weight: 800;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .number {
+    height: 5.5vw;
+    width: 5.5vw;
+    font-size: 3vw;
+  }
+}
+.section-our-advantages .text {
+  font-size: 1.4vw;
+  font-weight: 600;
+  line-height: 1.3;
+}
+@media (max-width: 500px) {
+  .section-our-advantages .text {
+    font-size: 4vw;
+  }
+}
+
 .section-popular-doors {
   font-family: "Roboto", Arial, Helvetica, sans-serif;
   display: flex;
   flex-direction: column;
-  width: calc(100vw - 70px);
+  width: 95.14vw;
   color: #000;
-  margin: 70px 30px 70px 40px;
+  margin: 4.86vw 2.08vw 4.86vw 2.78vw;
   box-sizing: border-box;
 }
 @media (max-width: 500px) {
   .section-popular-doors {
-    margin: 58px 13px 42px 27px;
+    margin: 4.03vw 0.9vw 2.92vw 1.88vw;
   }
 }
 .section-popular-doors .title {
@@ -338,7 +447,7 @@
   font-weight: 700;
   line-height: 1.2;
   font-size: 7vw;
-  margin-bottom: 10px;
+  margin-bottom: 0.69vw;
 }
 @media (max-width: 500px) {
   .section-popular-doors .title {
@@ -349,39 +458,41 @@
   font-family: "Inter", Arial, Helvetica, sans-serif;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: 1.39vw;
   font-size: 2.5vw;
-  margin-bottom: 50px;
+  margin-bottom: 3.47vw;
 }
 @media (max-width: 500px) {
   .section-popular-doors .caption {
-    margin-bottom: 20px;
+    margin-bottom: 1.39vw;
     flex-direction: column;
-    gap: 15px;
+    gap: 1.04vw;
     font-size: 5vw;
   }
 }
 .section-popular-doors .see-all {
   color: #3F3111;
   display: flex;
-  gap: 7px;
+  align-items: center;
+  gap: 1vw;
 }
 .section-popular-doors .see-all p {
   cursor: pointer;
 }
+.section-popular-doors .see-all img {
+  width: 4.79vw;
+  height: 1.04vw;
+}
 @media (max-width: 500px) {
   .section-popular-doors .see-all {
     justify-content: end;
-    gap: 15px;
-  }
-  .section-popular-doors .see-all img {
-    width: 40px;
+    gap: 1.04vw;
   }
 }
 .section-popular-doors .cont {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
+  gap: 2.08vw;
 }
 .section-popular-doors .card {
   display: flex;
@@ -415,9 +526,9 @@
   position: absolute;
   background-color: #DFBF74;
   color: white;
-  top: -7px;
-  left: -20px;
-  padding: 12px 32px;
+  top: -0.49vw;
+  left: -1.39vw;
+  padding: 0.83vw 2.22vw;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
   border-radius: 15px;
 }
@@ -426,31 +537,31 @@
   width: 37px;
 }
 .section-popular-doors .view {
-  margin-bottom: 10px;
+  margin-bottom: 0.7vw;
 }
 .section-popular-doors .yellow-line {
-  width: 64px;
+  width: 4.45vw;
   height: 4px;
   border-radius: 50px;
   background-color: #DFBF74;
-  margin-bottom: 10px;
+  margin-bottom: 0.7vw;
 }
 .section-popular-doors .gray-line {
   width: 100%;
   height: 1px;
   background-color: #D6D6D6;
-  margin-bottom: 5px;
+  margin-bottom: 0.35vw;
 }
 .section-popular-doors .status-rating-cont {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 3vw;
   margin-bottom: 3px;
 }
 .section-popular-doors .status {
   display: flex;
-  gap: 10px;
+  gap: 0.69vw;
   font-size: 15px;
   line-height: 17px;
 }
@@ -462,7 +573,7 @@
 }
 .section-popular-doors .rating {
   display: flex;
-  gap: 7px;
+  gap: 0.49vw;
   font-size: 20px;
   line-height: 29px;
   font-weight: 800;
@@ -472,7 +583,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 10px;
+  margin-bottom: 0.69vw;
 }
 .section-popular-doors .name {
   font-style: 20px;
@@ -487,7 +598,7 @@
   flex-direction: column;
   gap: 4px;
   align-items: end;
-  margin: 0 8px 20px 8px;
+  margin: 0 0.56vw 1.39vw 0.56vw;
 }
 .section-popular-doors .old-price {
   font-size: 14px;
@@ -504,105 +615,231 @@
   margin: 0 8px;
   background-color: #3F3111;
   color: white;
-  width: 100%;
   height: 50px;
   text-align: center;
   vertical-align: middle;
   border-radius: 15px;
 }
+@media (max-width: 500px) {
+  .section-popular-doors .order {
+    height: 40px;
+  }
+}
 
-.section-our-advantages {
-  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
-  padding: 30px 30px 30px 80px;
-  background-color: #FDF7EA;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+/* Отзывы клиентов */
+.customer-reviews {
+  width: 100vw;
+  margin: 7vw 0 5.6vw;
+  font-family: Arial, Helvetica, sans-serif;
 }
-@media (max-width: 500px) {
-  .section-our-advantages {
-    padding: 37px 20px;
-  }
+.customer-reviews .my-slider {
+  overflow: visible;
 }
-.section-our-advantages .title {
-  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
-  text-align: center;
-  line-height: 1.2;
+.customer-reviews .my-slider .swiper-slide {
+  width: 100vw;
+  max-width: 517px;
+}
+.customer-reviews .reviews-container {
+  padding: 0 2.8vw;
+}
+.customer-reviews .reviews-title {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif !important;
+  font-size: 6.7vw;
   font-weight: 700;
-  font-size: 6.6vw;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 3.5vw 0;
+  color: #3F3111;
 }
-@media (max-width: 500px) {
-  .section-our-advantages .title {
-    display: none;
-  }
+.customer-reviews #reviews-slider {
+  position: relative;
+  width: 100%;
 }
-.section-our-advantages .cont {
-  display: grid;
-  grid-template-columns: 4fr 1fr;
-  gap: 20px;
+.customer-reviews {
+  /* Контейнер слайдера */
 }
-@media (max-width: 830px) {
-  .section-our-advantages .cont {
-    display: flex;
-    flex-direction: column;
-  }
-}
-.section-our-advantages .img-cont {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.section-our-advantages .img-cont img {
-  max-width: 100%;
-  object-fit: cover;
-  aspect-ratio: 1/1.2;
-}
-@media (max-width: 830px) {
-  .section-our-advantages .img-cont img {
-    width: auto;
-    height: 305px;
-    max-width: none;
-  }
-}
-.section-our-advantages .cards-cont {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-  gap: 20px;
+.customer-reviews .slider-container {
+  width: 100%;
   overflow: hidden;
-  max-height: 320px;
+  margin-bottom: 2.1vw;
 }
-.section-our-advantages .card {
-  padding: 24px 24px 40px 30px;
+.customer-reviews .slider-track {
   display: flex;
-  flex-direction: column;
+  gap: 2.1vw;
+  transition: transform 0.3s ease;
+}
+.customer-reviews {
+  /* Карточка отзыва */
+}
+.customer-reviews .review-card {
+  flex: 0 0 517px;
+  padding: 1.53vw 1.81vw 1.39vw 2.08vw;
+  background: #FDF7EA;
+  border-radius: 10px;
+  min-width: 517px;
+  box-sizing: border-box;
+}
+.customer-reviews .top-cont {
+  display: flex;
+  flex-direction: row;
+}
+.customer-reviews .review-header {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  max-height: 150px;
-  gap: 20px;
-  border-radius: 14px;
-  background-color: white;
-  border-left: 6px solid #D2A439;
+  margin-bottom: 30px;
+  position: relative;
 }
-@media (max-width: 500px) {
-  .section-our-advantages .card-none {
-    display: none;
-  }
-}
-.section-our-advantages .number {
-  height: 40px;
+.customer-reviews .review-avatar {
   width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #5D5ABA;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50px 50px 50px 0;
-  background-color: #3F3111;
-  color: white;
-  font-size: 20px;
-  font-weight: 800;
+  margin-right: 16px;
+  flex-shrink: 0;
 }
-.section-our-advantages .text {
+.customer-reviews .avatar-letter {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  line-height: 1;
+}
+.customer-reviews .review-user-info {
+  min-width: 0;
+}
+.customer-reviews .review-user-name {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.3;
+  color: #3F3111;
+  line-height: 1;
+}
+.customer-reviews .review-user-status {
+  font-size: 16px;
+  color: #3F3111;
+}
+.customer-reviews .review-rating {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 4px;
+}
+.customer-reviews .rating-star {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.customer-reviews .review-text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3F3111;
+  margin-bottom: 8vw;
+}
+.customer-reviews .review-door-button {
+  display: inline-block;
+  background: #3F3111;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.customer-reviews {
+  /* Управление слайдером */
+}
+.customer-reviews .slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  position: relative;
+}
+.customer-reviews .slider-arrow {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+.customer-reviews .slider-arrow:hover {
+  opacity: 0.7;
+}
+.customer-reviews .slider-arrow img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (max-width: 600px) {
+  .customer-reviews .my-slider .swiper-slide {
+    max-width: 100%;
+  }
+  .customer-reviews .reviews-title {
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+  .customer-reviews .customer-reviews {
+    margin: 60px 0 40px;
+  }
+  .customer-reviews .reviews-container {
+    padding: 0 20px;
+  }
+  .customer-reviews .slider-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden;
+  }
+  .customer-reviews .slider-track {
+    gap: 15px;
+    padding: 0;
+  }
+  .customer-reviews .review-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 0;
+  }
+  .customer-reviews .slider-controls {
+    gap: 30px;
+  }
+  .customer-reviews .review-text {
+    font-size: 15px;
+  }
+  .customer-reviews .review-user-name {
+    font-size: 14px;
+  }
+  .customer-reviews .review-user-status {
+    font-size: 10px;
+  }
+  .customer-reviews .rating-star {
+    width: 4vw;
+    height: 4vw;
+  }
+  .customer-reviews .rating-star img {
+    width: 4vw;
+    height: 4vw;
+  }
+  .customer-reviews .slider-arrow {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 @font-face {
@@ -685,4 +922,4 @@ h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, te
   color: inherit;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_var.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/our_advantages.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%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EAJJ;IAKQ;IACA;;;AAIR;EACI;EACA;EACA;;AACA;EACI;EACA;EACA;;AACA;EAJJ;IAKQ;IACA;IACA;;;AAKZ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBFjEA;EEkEA;;AAIA;EADJ;IAEQ;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBFpEA;EEqEA,OFnFA;EEoFA;EACA;;AAGJ;EACI;EACA;EACA;;;ACjFR;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA;;;AAIJ;EACI;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_var.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/our_advantages.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/_components/customer_reviews.scss%22,%22file:///A:/OSPanel/home/doors.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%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,kBFpHS;EEqHT;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,kBF/HA;;AEkIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,OFrLK;;AEwLT;EACI;EACA;EACA;;AAGJ;EACI;EACA,kBF5LA;EE6LA,OF3MA;EE4MA;EACA;EACA;EACA;;AACA;EARJ;IASQ;;;;AC/MZ;AACA;EACI;EACA;EACA,aH2BS;;AGzBT;EACI;;AACA;EACI;EACA;;AAKR;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OHdA;;AGiBJ;EACI;EACA;;AA9BR;AAiCI;;AACA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AA3CR;AA8CI;;AACA;EACI;EACA;EACA,YHpCO;EGqCP;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI,aHvDS;EGwDT;EACA;EACA,OHxFA;EGyFA;;AAGJ;EACI;;AAGJ;EACI,aHnES;EGoET;EACA;EACA,OHtFA;EGuFA;;AAGJ;EACI;EACA,OH5FA;;AG+FJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA,OHhHA;EGiHA;;AAGJ;EACI;EACA,YHtHA;EGuHA,OHrIA;EGsIA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AA1IR;AA6II;;AACA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;;AAGJ;EAEQ;IACI;;EAIR;IACI;IACA;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;EACA;IACI;IACA;;EAIR;IACI;IACA;;;;AC1OZ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA;;;AAIJ;EACI;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */

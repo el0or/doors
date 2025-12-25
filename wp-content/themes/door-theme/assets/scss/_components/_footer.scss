@@ -13,12 +13,12 @@
         display: flex;
         width: 100vw;
         background-color: var.$light-yellow;
-        padding: 46px 80px 30px 46px;
+        padding: 2.396vw 4.167vw 1.563vw 2.396vw;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 4vw;
         @media (max-width:650px) {
-            padding: 25px 20px 33px 15px;
+            padding: 3.846vw 25px 5.077vw 3vw;
         }
     }
 
@@ -30,61 +30,55 @@
         width: 100vw;
         @media (max-width:650px) {
             justify-content: start;
-            gap: 5px;
             width: calc(50% - 15px);
         }
     }
 
-    .left{
-        max-width: 215px;
+    .left, .mid{
+        max-width: 250px;
+    }
+    .right{
+        max-width: 280px;
+        gap: 1.146vw;
+        @media (max-width:650px) {
+            gap: 1.538vw;
+        }
     }
 
     .cat-pad{
-        padding-left: 25px;
+        padding-left: 1.302vw;
         @media (max-width:650px) {
-            margin-top: 20px;
-            margin-bottom: 20px;
+            margin-top: 3.077vw;
+            margin-bottom: 3.077vw;
             padding: 0;
         }
     }
 
     .inf-mar{
         @media (max-width:650px) {
-            margin-top: 10px;
-            margin-bottom: 3px;
+            margin-top: 1.538vw;
+            margin-bottom: 0.462vw;
         }        
-    }
-
-    .mid{
-        max-width: 220px;
-    }
-
-    .right{
-        max-width: 265px;
-        gap: 22px;
-        @media (max-width:650px) {
-            gap: 10px;
-        }
     }
 
     .title{
         margin-bottom: 10px;
-        font-size: 40px;
-        font-weight: 800;
+        font-size: 3.2vw;
+        font-weight: 700;
         font-family: var.$font-inter;
         @media (max-width:650px) {
-            font-size: 20px;
+            font-size: 4.5vw;
             font-weight: 600;
         }
     }
 
     .sub-title{
         font-weight: 800;
-        font-style: 14px;
+        font-size: 1.2vw;
         line-height: 20px;
         text-transform: uppercase;
         @media (max-width:650px) {
-            font-size: 10px;
+            font-size: 2.4vw;
         }
     }
 
@@ -92,12 +86,12 @@
         display: flex;
         flex-direction: column;
         gap: 20px;
-        font-size: 14px;
-        line-height: 20px;
+        font-size: 1.1vw;
+        line-height: 1.5vw;
         font-weight: 500;
         @media (max-width:650px) {
             gap: 10px;
-            font-size: 10px;
+            font-size: 1.6vw;
         }
     }
 
@@ -109,23 +103,24 @@
 
     .info{
         display: flex;
+        align-items: center;
         gap: 8px;
         a{
             text-decoration: underline;
         }
         img{
             @media (max-width:650px) {
-            width: 16px;
+            width: 2.5vw;
             }     
         }
     }
 
     .phone{
-        font-size: 19px;
-        line-height: 110%;
+        font-size: 1vw;
+        line-height: 1.1;
         font-weight: 700;
         @media (max-width:650px) {
-            font-size: 14px;
+            font-size: 2.2vw;
         }        
     }
 
@@ -144,37 +139,41 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        @media (max-width:650px) {
+            height: 30px;
+            width: 30px;
+        }     
     }
 
     .middle-sub-title{
         line-height: 20px;
-        font-size: 20px;
+        font-size: 1.5vw;
         font-weight: 800;
         text-transform: uppercase;
         @media (max-width:650px) {
-            font-size: 12px;
+            font-size: 2.5vw;
         }
     }
 
     .mid-content{
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 0.781vw;
         margin: 0;
         padding: 0;
         list-style: none;
         @media (max-width:650px) {
-            gap: 6px;
+            gap: 0.923vw;
         }
     }
 
     .mid-link{
-        font-size: 12px;
+        font-size: 0.9vw;
         line-height: 20px;
         text-transform: uppercase;
         font-weight: 800;
         @media (max-width:650px) {
-            font-size: 8px;
+            font-size: 2vw;
         }
     }
 
@@ -193,10 +192,9 @@
             font-size: 14px;
         }
         @media (max-width:650px) {
-            padding: 5px 8px 5px 36px;
+            padding: 5px 8px 5px 28px;
             &::placeholder {
                 font-size: 12px;
-                vertical-align: middle;
             }
         }        
     }
@@ -215,35 +213,35 @@
         pointer-events: none;
         opacity: 1;
         @media (max-width:650px) {
-            left: 12px;
+            left: 8px;
         }     
     }
 
     .pay-container{
         display: flex;
         flex-direction: column;
-        gap: 17px;
+        gap: 1vw;
         align-items: center;
         background-color: var.$white;
         border-radius: 10px;
-        padding: 30px;
-        margin-bottom: 8px;
+        padding: 2vw;
+        margin-bottom: 0.417vw;
         @media (max-width:650px) {
-            padding: 10px 10px 7px 10px;
-            gap: 15px;
+            padding: 4vw 4vw 3.5vw 4vw;
+            gap: 3.5vw;
         }    
     }
 
     .cards{
         display: flex;
-        gap: 14px;
+        gap: 0.729vw;
         @media (max-width:650px) {
-            gap: 10px;
+            gap: 1.538vw;
         }
         img{
             @media (max-width:650px) {
                 width: 100%;
-                min-width: 20px;
+                min-width: 15px;
             }
         }    
     }

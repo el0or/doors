@@ -5,13 +5,14 @@
 
 
 
+  <?php get_template_part('template_parts/popular_doors'); ?> 
 
   <?php get_template_part('template_parts/our_advantages'); ?>  
   
-  <?php get_template_part('template_parts/popular_doors'); ?>  
+  <?php get_template_part('template_parts/customer_reviews'); ?>  
 
-  
-  
+
+
   <?php endwhile; else: ?>
     <p><?php _e('Ничего не найдено.', 'door-theme'); ?></p>
   <?php endif; ?>
