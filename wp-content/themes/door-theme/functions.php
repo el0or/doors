@@ -20,11 +20,21 @@ add_action('after_setup_theme', function () {
 add_action('wp_enqueue_scripts', function () {
   $dist_css = get_stylesheet_directory() . '/assets/css/main.css';
   $dist_js  = get_stylesheet_directory_uri() . '/assets/js/main.js';
+  $slider_js = get_stylesheet_directory() . '/assets/js/slider-cust-rew.js';
 
   $css_ver = file_exists($dist_css) ? filemtime($dist_css) : DOOR_VERSION;
   wp_enqueue_style('door-styles', get_stylesheet_directory_uri() . '/assets/css/main.css', [], $css_ver);
 
   wp_enqueue_script('door-main', $dist_js, [], DOOR_VERSION, true);
+
+  $slider_ver = file_exists($slider_js) ? filemtime($slider_js) : DOOR_VERSION;
+  wp_enqueue_script(
+    'customer-reviews-slider', 
+    get_stylesheet_directory_uri() . '/assets/js/slider-cust-rew.js', 
+    [], 
+    $slider_ver, 
+    true
+  );  
 });
 
 // Footer menu styles
