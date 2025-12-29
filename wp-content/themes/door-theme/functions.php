@@ -37,6 +37,14 @@ add_action('wp_enqueue_scripts', function () {
   );  
 });
 
+require_once get_template_directory() . '/inc/shortcodes.php';
+
+function rmn_custom_mime_types( $mimes ) {
+    // Новый mime тип
+    $mimes['svg'] = 'image/svg+xml';
+    return $mimes;
+}
+add_filter( 'upload_mimes', 'rmn_custom_mime_types' );
 // Footer menu styles
 add_filter('nav_menu_link_attributes', function($atts, $item, $args) {
     if (isset($args->theme_location) && in_array($args->theme_location, ['catalog', 'info'])) {
