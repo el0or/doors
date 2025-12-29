@@ -4,22 +4,17 @@
   <meta charset="<?php bloginfo('charset'); ?>" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <?php wp_head(); ?>
-
 </head>
 <body <?php body_class(); ?>>
 
 <header class="section_header">
     <!-- Мобильный header -->
-    <input type="checkbox" id="catalog-toggle" hidden />
-    
     <div class="mobile-header">
-
         <input type="checkbox" id="burger-toggle" class="mobile-header__checkbox">
-
+        
         <label class="mobile-header__burger" for="burger-toggle">
             <img src="wp-content/themes/door-theme/assets/images/header/Menu_Burger.svg" alt="Меню">
         </label>
-
 
         <nav class="mobile-dropdown">
             <a href="#" class="mobile-dropdown__item">Каталог</a>
@@ -29,6 +24,7 @@
             <a href="#" class="mobile-dropdown__item">О компании</a>
             <a href="#" class="mobile-dropdown__item">Контакты</a>
             <a href="#" class="mobile-dropdown__item">Блог</a>
+            
             <div class="header-icons__mobile mobile-dropdown__item">
                 <button class="header-icon" data-title="Сравнение">
                     <img src="wp-content/themes/door-theme/assets/images/header/Comparison.svg" alt="Сравнение" />
@@ -43,11 +39,13 @@
                     <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
                 </button>
             </div>
-            <div>
-                <a href="#" class="mobile-telephone">8 (000) 000-00-00</a>
-                <a href="#" class="mobile-telephone">Заказать звонок</a>
+            
+            <div class="mobile-contacts">
+                <a href="tel:8000000000" class="mobile-telephone">8 (000) 000-00-00</a>
+                <a href="#" class="mobile-callback">Заказать звонок</a>
             </div>
-            <form class="mobile-dropdown__item search-wrapper ">
+            
+            <form class="mobile-search-wrapper mobile-dropdown__item">
                 <input type="text" placeholder="Поиск">
                 <button type="submit" class="search-btn">
                     <img src="wp-content/themes/door-theme/assets/images/header/Search.svg" alt="Поиск">
@@ -56,7 +54,7 @@
         </nav>
     </div>
 
-    <!-- Верхняя панель -->
+    <!-- Верхняя панель (десктоп) -->
     <div class="header__top">
         <nav class="header-top-nav">
             <a href="#" class="header-top-nav__link">О компании</a>
@@ -68,20 +66,17 @@
             <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
                 8 (000) 000-00-00
             </a>
-            <button class="header-top-right__callback-btn">
-                Заказать звонок
-            </button>
+            <button class="header-top-right__callback-btn">Заказать звонок</button>
         </div>
     </div>
 
-    <!-- Нижняя часть -->
+    <!-- Нижняя часть (десктоп) -->
     <div class="header__bottom">
         <div class="header-bottom-inner">
-
             <!-- Центральная навигация -->
             <nav class="header-main-nav">
-                <label for="catalog-toggle"
-                       class="header-main-nav__item header-main-nav__item--catalog">
+                <input type="checkbox" id="catalog-toggle" hidden />
+                <label for="catalog-toggle" class="header-main-nav__item header-main-nav__item--catalog">
                     Каталог
                 </label>
                 <a href="#" class="header-main-nav__item">Акции</a>
@@ -113,29 +108,17 @@
                     <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
                 </button>
             </div>
-
         </div>
 
-        <!--Каталог (две колонки + разделительная линия) -->
+        <!-- Каталог меню (десктоп) -->
         <div class="catalog-menu">
             <div class="catalog-menu__columns">
-
-                <!-- Левая колонка -->
                 <div class="catalog-menu__column catalog-menu__column--left">
-                    <a href="#" class="catalog-menu__item catalog-menu__item--active">
-                        основные
-                    </a>
-
-                    <a href="#" class="catalog-menu__item">
-                        не основные
-                    </a>
+                    <a href="#" class="catalog-menu__item catalog-menu__item--active">основные</a>
+                    <a href="#" class="catalog-menu__item">не основные</a>
                 </div>
-
-                <!-- Правая колонка -->
                 <div class="catalog-menu__column catalog-menu__column--right">
-                    <a href="#" class="catalog-menu__item">
-                        Входные двери для квартиры
-                    </a>
+                    <a href="#" class="catalog-menu__item">Входные двери для квартиры</a>
                     <a href="#" class="catalog-menu__item">Входные двери для дома</a>
                     <a href="#" class="catalog-menu__item">Металлические двери</a>
                     <a href="#" class="catalog-menu__item">Бронированные двери</a>

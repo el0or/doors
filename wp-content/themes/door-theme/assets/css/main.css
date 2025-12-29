@@ -1,15 +1,4 @@
-@charset "UTF-8";
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.header {
+.section_header {
   font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
   color: #212529;
   background: white;
@@ -17,19 +6,14 @@ html, body {
   display: flex;
   flex-direction: column;
 }
-.header #catalog-toggle {
+.section_header #catalog-toggle {
   position: absolute;
   width: 0;
   height: 0;
   opacity: 0;
   pointer-events: none;
 }
-.header {
-  /* -------------------------
-     Top bar
-     ------------------------- */
-}
-.header .header__top {
+.section_header .header__top {
   height: 2.5vw;
   background: #F6ECD7;
   display: flex;
@@ -37,36 +21,36 @@ html, body {
   justify-content: space-between;
   padding: 0 2.2vw;
 }
-.header .header-top-nav {
+.section_header .header__top .header-top-nav {
   display: flex;
   align-items: center;
   gap: 0.7vw;
 }
-.header .header-top-nav__link {
+.section_header .header__top .header-top-nav__link {
   font-size: 0.9vw;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
 }
-.header .header-top-nav__link:hover {
+.section_header .header__top .header-top-nav__link:hover {
   color: #3F3111;
 }
-.header .header-top-right {
+.section_header .header__top .header-top-right {
   display: flex;
   align-items: center;
   gap: 0.7vw;
 }
-.header .header-top-right__phone {
+.section_header .header__top .header-top-right__phone {
   font-size: 1vw;
   font-weight: 600;
   color: inherit;
   text-decoration: none;
 }
-.header .header-top-right__phone:hover {
+.section_header .header__top .header-top-right__phone:hover {
   text-decoration: underline;
 }
-.header .header-top-right__callback-btn {
-  padding: 0.6vw 1.4vw;
+.section_header .header__top .header-top-right__callback-btn {
+  padding: 0.3vw 1.1vw;
   font-size: 0.9vw;
   border-radius: 1.1vw;
   border: none;
@@ -74,38 +58,28 @@ html, body {
   background: #3F3111;
   color: white;
 }
-.header .header-top-right__callback-btn:hover {
+.section_header .header__top .header-top-right__callback-btn:hover {
   background: rgb(38.9025, 30.2575, 10.4975);
 }
-.header {
-  /* -------------------------
-     Bottom area
-     ------------------------- */
-}
-.header .header__bottom {
+.section_header .header__bottom {
   position: relative;
   flex: 1;
 }
-.header .header-bottom-inner {
+.section_header .header-bottom-inner {
   position: relative;
   height: 5vw;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.header {
-  /* -------------------------
-     Main nav
-     ------------------------- */
-}
-.header .header-main-nav {
+.section_header .header-main-nav {
   display: flex;
   gap: 1.1vw;
   position: absolute;
   margin: 0 auto;
 }
-.header .header-main-nav .header-main-nav__item,
-.header .header-main-nav .header-main-nav__item--catalog {
+.section_header .header-main-nav .header-main-nav__item,
+.section_header .header-main-nav .header-main-nav__item--catalog {
   background: none;
   border: none;
   padding: 0;
@@ -116,41 +90,29 @@ html, body {
   transition: color 0.15s ease;
   text-decoration: none;
 }
-.header .header-main-nav .header-main-nav__item:hover {
+.section_header .header-main-nav .header-main-nav__item:hover {
   color: #3F3111;
 }
-.header .header-main-nav .header-main-nav__item--catalog {
+.section_header .header-main-nav .header-main-nav__item--catalog {
   font-weight: 600;
   display: inline-flex;
   align-items: center;
 }
-.header {
-  /* -------------------------
-     Search
-     ------------------------- */
-}
-.header .search-wrapper {
-  position: absolute;
-  left: 68vw;
-  top: 2vw;
+.section_header .search-wrapper {
   display: flex;
   align-items: center;
-  width: 9vw;
-  height: 2vw;
   padding: 0 2vw 0 0.6vw;
   border: 0.1vw solid #3F3111;
   border-radius: 2vw;
 }
-.header .search-wrapper input {
-  width: 100vw;
-  height: 100vw;
+.section_header .search-wrapper input {
   background: transparent;
   border: none;
   outline: none;
   color: #000;
   font-size: 0.75vw;
 }
-.header .search-wrapper .search-btn {
+.section_header .search-wrapper .search-btn {
   position: absolute;
   right: 0.6vw;
   top: 50%;
@@ -158,37 +120,32 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.2vw;
-  height: 1.2vw;
   padding: 0;
   border: none;
   cursor: pointer;
+  background: none;
 }
-.header .search-wrapper .search-btn img {
+.section_header .search-wrapper .search-btn img {
   width: 1.2vw;
   height: 1.2vw;
 }
-.header {
-  /* -------------------------
-     Icons
-     ------------------------- */
-}
-.header .header-icons {
+.section_header .header-icons {
   position: absolute;
   left: 82vw;
   top: 1.8vw;
   display: flex;
   gap: 1.1vw;
 }
-.header .header-icon {
+.section_header .header-icon {
   position: relative;
   border: none;
   cursor: pointer;
+  background: none;
 }
-.header .header-icon img {
+.section_header .header-icon img {
   height: 2.3vw;
 }
-.header .header-icon::after {
+.section_header .header-icon::after {
   content: attr(data-title);
   position: absolute;
   left: 50%;
@@ -202,16 +159,12 @@ html, body {
   font-size: 0.8vw;
   opacity: 0;
   transition: opacity 0.12s ease;
+  white-space: nowrap;
 }
-.header .header-icon:hover::after {
+.section_header .header-icon:hover::after {
   opacity: 1;
 }
-.header {
-  /* -------------------------
-     Catalog menu
-     ------------------------- */
-}
-.header .catalog-menu {
+.section_header .catalog-menu {
   position: absolute;
   left: 28vw;
   top: 5.5vw;
@@ -225,29 +178,29 @@ html, body {
   transform: translateY(-1vw);
   transition: 0.25s ease;
 }
-.header .catalog-menu__columns {
+.section_header .catalog-menu__columns {
   display: flex;
   gap: 2vw;
   position: relative;
 }
-.header .catalog-menu__column {
+.section_header .catalog-menu__column {
   flex: 1;
   min-width: 0;
 }
-.header .catalog-menu__column--left {
+.section_header .catalog-menu__column--left {
   padding-right: 2vw;
   position: relative;
 }
-.header .catalog-menu__column--left::after {
+.section_header .catalog-menu__column--left::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
   width: 0.07vw;
-  height: 100vw;
+  height: 100%;
   background: #000;
 }
-.header .catalog-menu__item {
+.section_header .catalog-menu__item {
   display: block;
   width: 100%;
   padding: 0.3vw 0;
@@ -255,59 +208,42 @@ html, body {
   color: #000;
   text-align: left;
   cursor: pointer;
-  text-decoration: none; /* ✅ интегрировано */
+  text-decoration: none;
 }
-.header .catalog-menu__item:hover {
+.section_header .catalog-menu__item:hover {
   color: #3F3111;
 }
-.header .catalog-menu__item--active {
+.section_header .catalog-menu__item--active {
   color: inherit;
   font-weight: 800;
 }
-.header {
-  /* -------------------------
-     Catalog toggle logic
-     ------------------------- */
-}
-.header #catalog-toggle:checked ~ .header .catalog-menu {
+.section_header #catalog-toggle:checked ~ .header__bottom .catalog-menu {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
 }
-.header #catalog-toggle:checked ~ .header .header-main-nav__item--catalog {
+.section_header #catalog-toggle:checked ~ .header__bottom .header-main-nav__item--catalog {
   color: #3F3111;
-  box-shadow: inset 0 0 inherit;
 }
-.header .mobile-header__burger,
-.header .burger,
-.header .mobile-dropdown,
-.header .mobile-header__checkbox,
-.header .mobile-telephone,
-.header .search-wrapper__mobile,
-.header .header-icons__mobile {
+.section_header .mobile-header,
+.section_header .mobile-header__burger,
+.section_header .mobile-header__checkbox,
+.section_header .mobile-dropdown,
+.section_header .header-icons__mobile {
   display: none;
 }
 @media (max-width: 768px) {
-  .header .mobile-header__burger,
-  .header .burger {
-    display: block;
+  .section_header {
+    height: auto;
   }
-}
-@media (max-width: 768px) {
-  .header {
-    /* Прячем весь десктопный header */
-  }
-  .header .header__top,
-  .header .header-bottom-inner,
-  .header .header-main-nav,
-  .header .header-icons,
-  .header .catalog-menu {
+  .section_header .header__top,
+  .section_header .header-bottom-inner,
+  .section_header .header-main-nav,
+  .section_header .header-icons,
+  .section_header .catalog-menu {
     display: none !important;
   }
-  .header {
-    /* ✅ Показываем мобильный header */
-  }
-  .header .mobile-header {
+  .section_header .mobile-header {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -317,82 +253,127 @@ html, body {
     position: relative;
     z-index: 1000;
   }
-  .header .mobile-header__checkbox {
+  .section_header .mobile-header__checkbox {
     display: none;
   }
-  .header .mobile-header__burger {
-    position: relative;
+  .section_header .mobile-header__burger {
     width: 8vw;
     height: 8vw;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 4;
+    z-index: 1001;
   }
-  .header .mobile-header__burger img {
+  .section_header .mobile-header__burger img {
     width: 100%;
     height: auto;
-    display: block;
   }
-  .header .mobile-telephone {
-    display: block;
-    position: relative;
-    top: 0;
-    left: 0;
-    text-decoration: none;
-    color: #3F3111;
-  }
-  .header .mobile-dropdown {
+  .section_header .mobile-dropdown {
     display: none;
-    position: absolute;
-    top: 8vw;
-    right: 4vw;
+    position: fixed;
+    top: 12vw;
+    right: 0;
+    width: 85vw;
+    height: calc(100vh - 12vw);
+    background: white;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 0.5vw;
+    padding: 6vw 4vw;
+    box-shadow: -2px 0 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
   }
-  .header .mobile-dropdown__item {
-    text-decoration: none;
-    font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
-    font-size: 5vw;
+  .section_header .mobile-dropdown__item {
+    font-size: 5.5vw;
+    font-weight: 600;
     color: #3F3111;
-  }
-  .header .header-icons__mobile {
+    text-decoration: none;
     display: block;
+    padding: 2vw 0;
+    border-bottom: 1px solid rgba(63, 49, 17, 0.1);
   }
-  .header {
-    /* ✅ Показываем меню, когда чекбокс включён */
+  .section_header .mobile-dropdown__item:hover {
+    color: rgb(22.8375, 17.7625, 6.1625);
   }
-  .header #burger-toggle:checked ~ .mobile-dropdown {
+  .section_header .mobile-contacts {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .section_header .header-icons__mobile {
+    display: flex;
+    gap: 4vw;
+    padding: 4vw 0;
+    border-bottom: 1px solid rgba(63, 49, 17, 0.1);
+  }
+  .section_header .header-icons__mobile .header-icon {
+    padding: 2vw;
+    border-radius: 2vw;
+  }
+  .section_header .header-icons__mobile .header-icon:hover {
+    background: rgba(246, 236, 215, 0.5);
+  }
+  .section_header .header-icons__mobile .header-icon img {
+    height: 7vw;
+    width: auto;
+  }
+  .section_header .header-icons__mobile .header-icon::after {
+    display: none;
+  }
+  .section_header .mobile-search-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 12vw;
+    padding: 0 12vw 0 4vw;
+    border: 0.6vw solid #3F3111;
+    border-radius: 6vw;
+    position: relative;
+    margin: 4vw 0;
+    background: white;
+  }
+  .section_header .mobile-search-wrapper input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #000;
+    font-size: 4.5vw;
+    padding-right: 12vw;
+  }
+  .section_header .mobile-search-wrapper .search-btn {
+    position: absolute;
+    right: 3vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8vw;
+    height: 8vw;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    background: none;
+  }
+  .section_header .mobile-search-wrapper .search-btn img {
+    width: 5vw;
+    height: 5vw;
+  }
+  .section_header #burger-toggle:checked ~ .mobile-dropdown {
     display: flex;
   }
-  .header .header-icon img {
-    height: 3vw;
-  }
-  .header .header-icon::after {
-    content: attr(data-title);
-    font-size: 1.6vw;
-  }
-  .header .search-wrapper__mobile {
-    display: block;
-  }
-  .header .search-wrapper {
-    width: 20vw;
-    height: 4vw;
+}
+@media (min-width: 769px) {
+  .section_header .search-wrapper {
     position: absolute;
-    left: 10vw;
-    top: 68vw;
-  }
-  .header .search-wrapper input {
-    font-size: 2vw;
-  }
-  .header .search-wrapper .search-btn {
-    right: 1vw;
-  }
-  .header .search-wrapper .search-btn img {
-    width: 2vw;
+    left: 68vw;
+    top: 2vw;
+    width: 9vw;
     height: 2vw;
+  }
+  .section_header .header-icons {
+    display: flex;
   }
 }
 
@@ -475,4 +456,4 @@ h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, te
   color: inherit;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/home/dootrs.local/wp-content/themes/door-theme/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/home/dootrs.local/wp-content/themes/door-theme/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/home/dootrs.local/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22;AAEA;EAAI;;;AACJ;EAAa;EAAc;EAAW;;;AAEtC;EACE,aCwBiB;EDvBjB;EACA,YCPM;EDQN;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAbJ;AAgBE;AAAA;AAAA;;AAGA;EACE;EACA,YCVW;EDWX;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE,OC/BA;;ADoCN;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA,YC1DE;ED2DF,OCxEE;;AD0EF;EACE;;AAvER;AA4EE;AAAA;AAAA;;AAGA;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;;AAzFJ;AA4FE;AAAA;AAAA;;AAGA;EACE;EACA;EACA;EACA;;AAEA;AAAA;EAEE;EACA;EACA;EACA;EACA,OC9GE;ED+GF;EACA;EACA;EACA;;AAGF;EACE,OC1GE;;AD6GJ;EACE;EACA;EACA;;AAzHN;AA6HE;AAAA;AAAA;;AAGA;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA,OCrJE;EDsJF;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAtKR;AA2KE;AAAA;AAAA;;AAGA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;;AAEA;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YCzME;ED0MF,OC3ME;ED4MF;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAhNN;AAoNE;AAAA;AAAA;;AAGA;EACE;EACA;EACA;EACA;EACA,YChOI;EDiOJ;EACA;EACA;EAEA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;;AAGF;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YC/PA;;ADmQJ;EACE;EACA;EACA;EACA;EACA,OCxQE;EDyQF;EACA;EACA;;AAEA;EACE,OClQA;;ADqQF;EACE;EACA;;AAhRR;AAqRE;AAAA;AAAA;;AAGA;EACE;EACA;EACA;;AAGF;EACE,OCtRI;EDuRJ;;AAGF;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;EAOE;;AAGF;EACE;AAAA;IAEE;;;AAIJ;EApTF;AAsTI;;EACA;AAAA;AAAA;AAAA;AAAA;IAKE;;EA5TN;AA+TI;;EACA;IACE;IACA;IACA;IACA;IACA;IACA,YC3TS;ID4TT;IACA;;EAEA;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;IACA;;EAKN;IACE;IACA;IACA;IACA;IACA;IACA,OC7VE;;EDgWJ;IACE;IACA;IACA;IACA;IACA;IACA;IACA;;EAGA;IACE;IACA,aC5VW;ID6VX;IACA,OC9WA;;EDkXJ;IACE;;EA5XN;AA+XI;;EACA;IACE;;EAIA;IACE;;EAGF;IACE;IACA;;EAGJ;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;;EAEA;IACE;;EAGF;IACE;;EAEA;IACE;IACA;;;;AE9ZV;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA;;;AAIJ;EACI;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_header.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_variables.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAEA;EACE,aC2BiB;ED1BjB,OCGU;EDFV,YCJM;EDKN;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA,YCJW;EDKX;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE,OCxBF;;AD6BJ;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA,YCnDA;EDoDA,OCjEA;;ADmEA;EACE;;AAMR;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;AAAA;EAEE;EACA;EACA;EACA;EACA,OClGE;EDmGF;EACA;EACA;EACA;;AAGF;EACE,OC9FE;;ADiGJ;EACE;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,OC/HE;EDgIF;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAKN;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YChLE;EDiLF,OClLE;EDmLF;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA,YCrMI;EDsMJ;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;;AAEA;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YClOF;;ADuOJ;EACE;EACA;EACA;EACA;EACA,OC5OE;ED6OF;EACA;EACA;;AAEA;EACE,OCtOA;;ADyOF;EACE;EACA;;AAKN;EACE;EACA;EACA;;AAGF;EACE,OCvPI;;AD0PN;AAAA;AAAA;AAAA;AAAA;EAKE;;AAGF;EA9QF;IA+QI;;EAEA;AAAA;AAAA;AAAA;AAAA;IAKE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA,YCjRS;IDkRT;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAIJ;IACE;IACA;IACA;IACA;IACA;IACA;IACA,YC/TE;IDgUF;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;IACA,OC5TA;ID6TA;IACA;IACA;IACA;;EAEA;IACE;;EAKN;IACE;IACA;;EAGF;IACE;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAEA;IACE;;EAGF;IACE;IACA;;EAIJ;IACI;;EAIN;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YC7XE;;ED+XF;IACE;IACA;IACA;IACA;IACA;IACA,OCpYA;IDqYA;IACA;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAKN;IACE;;;AAIJ;EACE;IACE;IACA;IACA;IACA;IACA;;EAGF;IACE;;;;AEvaN;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAMJ;EAAI;;;AAEJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;;;AAGJ;EACI;EACA;EACA;;;AAIJ;EACI;EACA;EACA;EACA;EACA%22,%22file%22:%22main.css%22%7D */
