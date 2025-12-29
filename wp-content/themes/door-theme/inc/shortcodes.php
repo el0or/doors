@@ -5,7 +5,7 @@ if ( ! defined('ABSPATH') ) { exit; }
  * Пример: [door_info text="Привет"]
  * Выведет безопасный блок с текстом и названием сайта.
  * Подробнее о шорткодах: https://wp-kama.ru/handbook/codex/shortcodes
- */
+*/
 add_shortcode('door_info', function ($atts = [], $content = null) {
   $atts = shortcode_atts([
     'text' => ''

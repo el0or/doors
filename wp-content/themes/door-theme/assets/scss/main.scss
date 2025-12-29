@@ -1,8 +1,11 @@
 
-@use 'variables';
+@use 'var';
 @use 'mixins';
 @use '_components/header';
 @use '_components/footer';
+@use '_components/our_advantages.scss';
+@use '_components/popular_doors.scss';
+@use '_components/customer_reviews.scss';
 
 
 
@@ -75,6 +78,7 @@ html, body {
 h1, h2, h3, h4, h5, h6, p {
     margin: 0;
     padding: 0;
+    cursor: default;
 }
 
 a, summary {
