@@ -1,4 +1,4 @@
-@use 'var';
+@use 'variables' as var;
 
 .section-our-advantages{
     font-family: var.$font-nunito-sans;
@@ -26,6 +26,7 @@
         @media (max-width:830px) {
             display: flex;
             flex-direction: column;
+            gap: 20px;
         }
     }
 
@@ -45,15 +46,26 @@
         }
     }
 
-    .cards-cont{
+    .cards-cont {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); 
+        grid-template-columns: repeat(auto-fit, minmax(335px, 1fr));
         gap: 2vw;
-        overflow: hidden;
-        max-height: 28.5vw;
-        @media (max-width:920px) {
-            
-        }    
+
+        @media (max-width: 768px) {
+            padding-right: 4vw;
+        }
+    }
+
+    .cards-cont .swiper-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2vw;
+    }
+    @media (max-width: 768px) {
+        .cards-cont .swiper-wrapper {
+            display: flex;
+            gap: 0;
+        }
     }
 
     .card{
@@ -65,16 +77,14 @@
         border-radius: 14px;
         background-color: var.$white;
         border-left: 6px solid var.$dark-yellow;
-        @media (max-width:500px) {
+        height: auto;
+        box-sizing: border-box;
+
+        @media (max-width:768px) {
             padding: 4vw 4vw 6vw 4.5vw;
             gap: 3vw;
+            flex-shrink: 0;
         }        
-    }
-
-    .card-none{
-        @media (max-width:500px) {
-            display: none;
-        }
     }
 
     .number{

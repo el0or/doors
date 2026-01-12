@@ -1,13 +1,15 @@
 
-@use 'var';
+@use 'variables';
 @use 'mixins';
 @use '_components/header';
 @use '_components/footer';
-@use '_components/our_advantages.scss';
-@use '_components/popular_doors.scss';
-@use '_components/customer_reviews.scss';
-
-
+@use '_components/our_advantages';
+@use '_components/popular_doors';
+@use '_components/customer_reviews';
+@use '_components/main_banner';
+@use '_components/video_block';
+@use '_components/our_services';
+@use '_components/articles-block';
 
 // 1. Inter (Variable Font)
 @font-face {

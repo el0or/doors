@@ -47,25 +47,11 @@
 
 
     <div class="container mid">
-      <h3 class="middle-sub-title cat-pad">Каталог</h3>
+        <h3 class="middle-sub-title cat-pad">Каталог</h3>
 
         <?php
         wp_nav_menu([
-            'theme_location' => 'catalog',       
-            'menu_class'     => 'mid-content', 
-            'container'      => false,          
-            'fallback_cb'    => false,       
-        ]);
-        ?>
-    </div>
-
-
-    <div class="container mid mid-media">
-      <h3 class="middle-sub-title inf-mar">Информация</h3>
-
-        <?php
-        wp_nav_menu([
-            'theme_location' => 'info',          
+            'theme_location' => 'footer_catalog',
             'menu_class'     => 'mid-content',
             'container'      => false,
             'fallback_cb'    => false,
@@ -73,6 +59,18 @@
         ?>
     </div>
 
+    <div class="container mid mid-media">
+        <h3 class="middle-sub-title inf-mar">Информация</h3>
+
+        <?php
+        wp_nav_menu([
+            'theme_location' => 'footer_info',
+            'menu_class'     => 'mid-content',
+            'container'      => false,
+            'fallback_cb'    => false,
+        ]);
+        ?>
+    </div>
 
     <div class="container right">
     <form class="search-container">

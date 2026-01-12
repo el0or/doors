@@ -1,6 +1,14 @@
 <?php
 if ( ! defined('ABSPATH') ) { exit; }
 
+require_once get_template_directory() . '/inc/shortcodes/main_banner.php';
+require_once get_template_directory() . '/inc/shortcodes/our_advantages.php';
+require_once get_template_directory() . '/inc/shortcodes/popular_doors.php';
+require_once get_template_directory() . '/inc/shortcodes/video_block.php';
+require_once get_template_directory() . '/inc/shortcodes/our_services.php';
+require_once get_template_directory() . '/inc/shortcodes/articles_block.php';
+require_once get_template_directory() . '/inc/shortcodes/customer_reviews.php';
+
 /**
  * Пример: [door_info text="Привет"]
  * Выведет безопасный блок с текстом и названием сайта.
@@ -23,3 +31,9 @@ add_shortcode('door_info', function ($atts = [], $content = null) {
   </div>
   <?php return ob_get_clean();
 });
+
+function br_clean($content) {
+    $content = do_shortcode($content);
+    $content = preg_replace('/<br\s*\/?>/i', '', $content);
+    return trim($content);
+}

@@ -17,13 +17,16 @@
         </label>
 
         <nav class="mobile-dropdown">
-            <a href="#" class="mobile-dropdown__item">Каталог</a>
-            <a href="#" class="mobile-dropdown__item">Акции</a>
-            <a href="#" class="mobile-dropdown__item">Услуги</a>
-            <a href="#" class="mobile-dropdown__item">Доставка</a>
-            <a href="#" class="mobile-dropdown__item">О компании</a>
-            <a href="#" class="mobile-dropdown__item">Контакты</a>
-            <a href="#" class="mobile-dropdown__item">Блог</a>
+            <?php
+            wp_nav_menu([
+                'theme_location' => 'header_mobile',
+                'container'      => false,
+                'menu_class'     => 'mobile-dropdown__list',
+                'fallback_cb'    => false,
+                'items_wrap'     => '%3$s',
+                'link_class'     => 'mobile-dropdown__item',
+            ]);
+            ?>
             
             <div class="header-icons__mobile mobile-dropdown__item">
                 <button class="header-icon" data-title="Сравнение">
@@ -57,10 +60,18 @@
     <!-- Верхняя панель (десктоп) -->
     <div class="header__top">
         <nav class="header-top-nav">
-            <a href="#" class="header-top-nav__link">О компании</a>
-            <a href="#" class="header-top-nav__link">Контакты</a>
-            <a href="#" class="header-top-nav__link">Блог</a>
+            <?php
+            wp_nav_menu([
+                'theme_location' => 'header_top',
+                'container'      => false,
+                'menu_class'     => 'header-top-nav__list',
+                'fallback_cb'    => false,
+                'items_wrap'     => '%3$s',
+                'link_class'     => 'header-top-nav__link',
+            ]);
+            ?>
         </nav>
+
 
         <div class="header-top-right">
             <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
@@ -75,15 +86,18 @@
         <div class="header-bottom-inner">
             <!-- Центральная навигация -->
             <nav class="header-main-nav">
-                <input type="checkbox" id="catalog-toggle" hidden />
-                <label for="catalog-toggle" class="header-main-nav__item header-main-nav__item--catalog">
-                    Каталог
-                </label>
-                <a href="#" class="header-main-nav__item">Акции</a>
-                <a href="#" class="header-main-nav__item">Доставка</a>
-                <a href="#" class="header-main-nav__item">Оплата</a>
-                <a href="#" class="header-main-nav__item">Установка</a>
+                <?php
+                wp_nav_menu([
+                    'theme_location' => 'header_catalog',
+                    'container'      => false,
+                    'menu_class'     => 'catalog-menu__list',
+                    'fallback_cb'    => false,
+                    'items_wrap'     => '%3$s',
+                    'link_class'     => 'catalog-menu__item',
+                ]);
+                ?>
             </nav>
+            
 
             <!-- Поиск -->
             <form class="search-wrapper">
