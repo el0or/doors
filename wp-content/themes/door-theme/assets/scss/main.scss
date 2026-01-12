@@ -101,7 +101,12 @@ h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, summary, button, input, te
     font-weight: inherit;
     line-height: inherit;
     color: inherit;
+    list-style: none;
 }
 // Example - font-family: variables.$font-nunito-sans;   in your section
-
-
+html.menu-open,
+body.menu-open {
+  overflow: hidden;
+  height: 100%;
+  position: fixed;
+}

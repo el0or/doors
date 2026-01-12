@@ -104,8 +104,8 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script(
       'services-slider',
       get_template_directory_uri() . '/assets/js/services-slider.js',
-      ['swiper-js'],
-      '1.0.0',
+      [], 
+      $slider_ver, 
       true
   );
 
@@ -121,6 +121,14 @@ add_action('wp_enqueue_scripts', function () {
       'popular-doors-slider',
       get_template_directory_uri() . '/assets/js/popular-doors-slider.js',
       ['swiper-js'],
+      '1.0.0',
+      true
+  );
+
+  wp_enqueue_script(
+      'burger',
+      get_template_directory_uri() . '/assets/js/burger.js',
+      [],
       '1.0.0',
       true
   );

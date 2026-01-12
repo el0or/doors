@@ -37,7 +37,7 @@ add_shortcode('services_cards', function($atts, $content = null) {
     ob_start();
     ?>
     <div class="services-cards-wrapper">
-        <div class="services-cards swiper swiper-services-<?php echo $instance; ?>">
+        <div class="services-cards swiper services-slider">
             <div class="swiper-wrapper">
                 <?php echo br_clean($content); ?>
             </div>

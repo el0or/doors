@@ -88,10 +88,19 @@
   height: clamp(3.125rem, 5vw, 6.25rem);
   display: flex;
   align-items: center;
-  justify-content: end;
+  justify-content: space-between;
   gap: clamp(20px, 3vw, 50px);
   padding: 0 clamp(1.25rem, 2.5vw, 3.125rem);
   margin: 0 auto;
+
+  .logo {
+    font-size: 2vw;
+  }
+}
+
+.header-bottom-wrapper {
+  display: flex;
+  gap: clamp(40px, 5vw, 60px);
 }
 
 .header-main-nav {
@@ -134,6 +143,8 @@
     padding: 0.3vw 0.6vw 0.3vw 0.6vw;
     border: 0.1vw solid var.$brown;
     border-radius: 2vw;
+    height: 2vw;
+    margin: auto;
 
     input {
       background: transparent;
@@ -287,6 +298,10 @@
     .header-icons,
     .catalog-menu {
       display: none !important;
+    }
+
+    .logo {
+      display: none;
     }
 
     .mobile-header {

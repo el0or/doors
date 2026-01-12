@@ -81,50 +81,50 @@
         </div>
     </div>
 
-    <!-- Нижняя часть (десктоп) -->
     <div class="header__bottom">
         <div class="header-bottom-inner">
-            <!-- Центральная навигация -->
-            <nav class="header-main-nav">
-                <?php
-                wp_nav_menu([
-                    'theme_location' => 'header_catalog',
-                    'container'      => false,
-                    'menu_class'     => 'catalog-menu__list',
-                    'fallback_cb'    => false,
-                    'items_wrap'     => '%3$s',
-                    'link_class'     => 'catalog-menu__item',
-                ]);
-                ?>
-            </nav>
-            
+            <div class="logo">
+                Логотип
+            </div>
+            <div class="header-bottom-wrapper">
+                <nav class="header-main-nav">
+                    <?php
+                    wp_nav_menu([
+                        'theme_location' => 'header_catalog',
+                        'container'      => false,
+                        'menu_class'     => 'catalog-menu__list',
+                        'fallback_cb'    => false,
+                        'items_wrap'     => '%3$s',
+                        'link_class'     => 'catalog-menu__item',
+                    ]);
+                    ?>
+                </nav>
+                
 
-            <!-- Поиск -->
-            <form class="search-wrapper">
-                <input type="text" placeholder="Поиск">
-                <button type="submit" class="search-btn">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Search.svg" alt="Поиск">
-                </button>
-            </form>
+                <form class="search-wrapper">
+                    <input type="text" placeholder="Поиск">
+                    <button type="submit" class="search-btn">
+                        <img src="wp-content/themes/door-theme/assets/images/header/Search.svg" alt="Поиск">
+                    </button>
+                </form>
 
-            <!-- Иконки -->
-            <div class="header-icons">
-                <button class="header-icon" data-title="Сравнение">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Comparison.svg" alt="Сравнение" />
-                </button>
-                <button class="header-icon" data-title="Избранное">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Favourites.svg" alt="Избранное" />
-                </button>
-                <button class="header-icon" data-title="Корзина">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Basket.svg" alt="Корзина" />
-                </button>
-                <button class="header-icon" data-title="Аккаунт">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
-                </button>
+                <div class="header-icons">
+                    <button class="header-icon" data-title="Сравнение">
+                        <img src="wp-content/themes/door-theme/assets/images/header/Comparison.svg" alt="Сравнение" />
+                    </button>
+                    <button class="header-icon" data-title="Избранное">
+                        <img src="wp-content/themes/door-theme/assets/images/header/Favourites.svg" alt="Избранное" />
+                    </button>
+                    <button class="header-icon" data-title="Корзина">
+                        <img src="wp-content/themes/door-theme/assets/images/header/Basket.svg" alt="Корзина" />
+                    </button>
+                    <button class="header-icon" data-title="Аккаунт">
+                        <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Каталог меню (десктоп) -->
         <div class="catalog-menu">
             <div class="catalog-menu__columns">
                 <div class="catalog-menu__column catalog-menu__column--left">

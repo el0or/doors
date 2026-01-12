@@ -152,25 +152,45 @@
         margin-top: 2.1vw;
 
         .slider-arrow {
-            background: none;
             border: none;
-            padding: 0;
-            cursor: pointer;
-            width: 50px;
-            height: 50px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.2s ease;
-
-            &:hover {
-                opacity: 0.7;
-            }
-
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var.$white;
+            
             img {
-                width: 100%;
-                height: 100%;
+                width: 2.6vw;
+                height: 2.6vw;
                 display: block;
+            }
+            
+            &:hover {
+                transform: scale(1.05);
+            }
+            
+            &:active {
+                transform: scale(0.95);
+            }
+            
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+                
+                &:hover {
+                    transform: scale(1);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .slider-arrow {
+            img {
+                width: 40px !important;
+                height: 40px !important;
             }
         }
     }
