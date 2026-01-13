@@ -8,6 +8,9 @@ require_once get_template_directory() . '/inc/shortcodes/video_block.php';
 require_once get_template_directory() . '/inc/shortcodes/our_services.php';
 require_once get_template_directory() . '/inc/shortcodes/articles_block.php';
 require_once get_template_directory() . '/inc/shortcodes/customer_reviews.php';
+require_once get_template_directory() . '/inc/shortcodes/product_card.php';
+require_once get_template_directory() . '/inc/shortcodes/door_tabs.php';
+require_once get_template_directory() . '/inc/shortcodes/doorPage_video.php';
 
 /**
  * Пример: [door_info text="Привет"]

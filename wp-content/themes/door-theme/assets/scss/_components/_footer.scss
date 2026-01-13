@@ -7,8 +7,6 @@
     width: 100vw;
     color: var.$black-text;
 
-
-
     .top-footer{
         display: flex;
         width: 100vw;
@@ -18,7 +16,7 @@
         flex-wrap: wrap;
         gap: 4vw;
         @media (max-width:650px) {
-            padding: 3.846vw 25px 5.077vw 3vw;
+            padding: 3.846vw 1.302vw 5.077vw 3vw;
         }
     }
 
@@ -26,19 +24,28 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 10px;
+        gap: 0.521vw;
         width: 100vw;
+        height: 100%;
         @media (max-width:650px) {
             justify-content: start;
-            width: calc(50% - 15px);
+            width: calc(50% - 0.781vw);
+        }
+
+        li {
+            font-size: 1vw;
         }
     }
 
     .left, .mid{
-        max-width: 250px;
+        max-width: 15.625vw;
+    }
+
+    .mid {
+        padding-top: 4vw;
     }
     .right{
-        max-width: 280px;
+        max-width: 14.583vw;
         gap: 1.146vw;
         @media (max-width:650px) {
             gap: 1.538vw;
@@ -62,7 +69,7 @@
     }
 
     .title{
-        margin-bottom: 10px;
+        margin-bottom: 0.521vw;
         font-size: 3.2vw;
         font-weight: 700;
         font-family: var.$font-inter;
@@ -75,8 +82,8 @@
     .sub-title{
         font-weight: 800;
         font-size: 1.2vw;
-        line-height: 20px;
         text-transform: uppercase;
+        padding-bottom: 0.781vw;
         @media (max-width:650px) {
             font-size: 2.4vw;
         }
@@ -85,12 +92,12 @@
     .trio-content{
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 1.042vw;
         font-size: 1.1vw;
         line-height: 1.5vw;
         font-weight: 500;
         @media (max-width:650px) {
-            gap: 10px;
+            gap: 0.521vw;
             font-size: 1.6vw;
         }
     }
@@ -98,13 +105,13 @@
     .content{
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 0.365vw;
     }
 
     .info{
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 0.417vw;
         a{
             text-decoration: underline;
         }
@@ -127,28 +134,28 @@
     .messenger{
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 0.521vw;
     }
     
     .mess-link{
         background-color: var.$white;
         border: none;
         border-radius: 100%;
-        height: 35px;
-        width: 35px;
+        height: 1.823vw;
+        width: 1.823vw;
         display: flex;
         align-items: center;
         justify-content: center;
         @media (max-width:650px) {
-            height: 30px;
-            width: 30px;
+            height: 1.563vw;
+            width: 1.563vw;
         }     
     }
 
     .middle-sub-title{
-        line-height: 20px;
         font-size: 1.5vw;
         font-weight: 800;
+        padding-bottom: 0.781vw;
         text-transform: uppercase;
         @media (max-width:650px) {
             font-size: 2.5vw;
@@ -169,7 +176,7 @@
 
     .mid-link{
         font-size: 0.9vw;
-        line-height: 20px;
+        line-height: 1.042vw;
         text-transform: uppercase;
         font-weight: 800;
         @media (max-width:650px) {
@@ -182,38 +189,38 @@
     }
 
     .search-container input[type="search"] {
-        padding: 15px 16px 15px 46px;
-        border-radius: 6px;
+        padding: 0.781vw 0.833vw 0.781vw 2.396vw;
+        border-radius: 0.313vw;
         width: 100%;
-        border: 1px solid var.$yellow;
+        border: 0.052vw solid var.$yellow;
         &::placeholder {
             color: var.$black-text;
             opacity: 1;
-            font-size: 14px;
+            font-size: 0.729vw;
         }
         @media (max-width:650px) {
-            padding: 5px 8px 5px 28px;
+            padding: 0.260vw 0.417vw 0.260vw 1.458vw;
             &::placeholder {
-                font-size: 12px;
+                font-size: 0.625vw;
             }
         }        
     }
 
     .search-container .search-icon {
         position: absolute;
-        left: 16px;
+        left: 0.833vw;
         top: 50%;
         color: var.$brown;
         transform: translateY(-50%);
-        width: 17px;
-        height: 17px;
+        width: 0.885vw;
+        height: 0.885vw;
         background: var.$brown;
         mask: url("../images/footer/footer-search.svg") no-repeat center / contain;
         -webkit-mask: url("../images/footer/footer-search.svg") no-repeat center / contain;
         pointer-events: none;
         opacity: 1;
         @media (max-width:650px) {
-            left: 8px;
+            left: 0.417vw;
         }     
     }
 
@@ -223,7 +230,7 @@
         gap: 1vw;
         align-items: center;
         background-color: var.$white;
-        border-radius: 10px;
+        border-radius: 0.521vw;
         padding: 2vw;
         margin-bottom: 0.417vw;
         @media (max-width:650px) {
@@ -241,7 +248,7 @@
         img{
             @media (max-width:650px) {
                 width: 100%;
-                min-width: 15px;
+                min-width: 0.781vw;
             }
         }    
     }
@@ -253,32 +260,30 @@
     }
 
     .rating img{
-        border-radius: 8px;
+        border-radius: 0.417vw;
     }
-
-
 
     .bottom-footer{
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        height: 57px;
+        height: 2.969vw;
         width: 100vw;   
         background-color: var.$light-blue;
         align-items: center;
         color: var.$black-text;
         @media (max-width:650px) {
             flex-direction: column;
-            height: 85px;
+            height: 4.427vw;
             justify-content: center;
             text-align: center;
         }      
     }
 
     .bottom-footer-left{
-        font-size: 13px;
-        line-height: 19px;
-        margin-left: 23px;
+        font-size: 0.677vw;
+        line-height: 0.990vw;
+        margin-left: 1.198vw;
         @media (max-width:650px) {
             margin: 0;
         }    
@@ -286,17 +291,17 @@
             white-space: nowrap; 
         }
         @media (max-width:800px) {
-            font-size: 10px;
+            font-size: 0.521vw;
         }    
     }
 
     .bottom-footer-right{
-        font-size: 14px;
-        line-height: 19px;
+        font-size: 0.729vw;
+        line-height: 0.990vw;
         display: flex;
         justify-content: space-between;
         gap: 6vw;
-        margin-right: 23px; 
+        margin-right: 1.198vw; 
         @media (max-width:650px) {
             margin: 0;
         }            
@@ -306,7 +311,7 @@
         @media (max-width:820px) {
             gap: 0;
             flex-direction: column;
-            font-size: 10px;
+            font-size: 0.521vw;
         }             
     }
 }

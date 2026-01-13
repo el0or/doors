@@ -8,12 +8,11 @@
 <body <?php body_class(); ?>>
 
 <header class="section_header">
-    <!-- Мобильный header -->
     <div class="mobile-header">
         <input type="checkbox" id="burger-toggle" class="mobile-header__checkbox">
         
         <label class="mobile-header__burger" for="burger-toggle">
-            <img src="wp-content/themes/door-theme/assets/images/header/Menu_Burger.svg" alt="Меню">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Menu_Burger.svg" alt="Меню">
         </label>
 
         <nav class="mobile-dropdown">
@@ -30,16 +29,16 @@
             
             <div class="header-icons__mobile mobile-dropdown__item">
                 <button class="header-icon" data-title="Сравнение">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Comparison.svg" alt="Сравнение" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
                 </button>
                 <button class="header-icon" data-title="Избранное">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Favourites.svg" alt="Избранное" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                 </button>
                 <button class="header-icon" data-title="Корзина">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Basket.svg" alt="Корзина" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Basket.svg" alt="Корзина" />
                 </button>
                 <button class="header-icon" data-title="Аккаунт">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Account.svg" alt="Аккаунт" />
                 </button>
             </div>
             
@@ -51,13 +50,12 @@
             <form class="mobile-search-wrapper mobile-dropdown__item">
                 <input type="text" placeholder="Поиск">
                 <button type="submit" class="search-btn">
-                    <img src="wp-content/themes/door-theme/assets/images/header/Search.svg" alt="Поиск">
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Search.svg" alt="Поиск">
                 </button>
             </form>
         </nav>
     </div>
 
-    <!-- Верхняя панель (десктоп) -->
     <div class="header__top">
         <nav class="header-top-nav">
             <?php
@@ -71,7 +69,6 @@
             ]);
             ?>
         </nav>
-
 
         <div class="header-top-right">
             <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
@@ -99,27 +96,26 @@
                     ]);
                     ?>
                 </nav>
-                
 
                 <form class="search-wrapper">
                     <input type="text" placeholder="Поиск">
                     <button type="submit" class="search-btn">
-                        <img src="wp-content/themes/door-theme/assets/images/header/Search.svg" alt="Поиск">
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Search.svg" alt="Поиск">
                     </button>
                 </form>
 
                 <div class="header-icons">
                     <button class="header-icon" data-title="Сравнение">
-                        <img src="wp-content/themes/door-theme/assets/images/header/Comparison.svg" alt="Сравнение" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
                     </button>
                     <button class="header-icon" data-title="Избранное">
-                        <img src="wp-content/themes/door-theme/assets/images/header/Favourites.svg" alt="Избранное" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                     </button>
                     <button class="header-icon" data-title="Корзина">
-                        <img src="wp-content/themes/door-theme/assets/images/header/Basket.svg" alt="Корзина" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Basket.svg" alt="Корзина" />
                     </button>
                     <button class="header-icon" data-title="Аккаунт">
-                        <img src="wp-content/themes/door-theme/assets/images/header/Account.svg" alt="Аккаунт" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Account.svg" alt="Аккаунт" />
                     </button>
                 </div>
             </div>
@@ -144,5 +140,3 @@
         </div>
     </div>
 </header>
-</body>
-</html>

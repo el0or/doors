@@ -52,6 +52,7 @@ add_shortcode('popular_card', function($atts, $content = null) {
             'description' => '',
             'old_price' => '',
             'new_price' => '',
+            'link' => '/card-door/',
         ],
         $atts
     );
@@ -94,7 +95,7 @@ add_shortcode('popular_card', function($atts, $content = null) {
     }
 
     return '
-        <div class="card swiper-slide">
+        <a href="'. esc_url($atts['link']) .'" class="card swiper-slide">
             <div class="top-cont">
                 '. $discount_html .'
                 <img class="heart" src="'. esc_url($atts['heart']) .'" alt="Heart" title="Сердце">
@@ -121,7 +122,7 @@ add_shortcode('popular_card', function($atts, $content = null) {
                 <p class="new-price">'. esc_html($atts['new_price']) .'</p>
             </div>
             '. br_clean($content) .'
-        </div>
+        </a>
     ';
 });
 

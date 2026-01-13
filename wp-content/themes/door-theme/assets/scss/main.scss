@@ -10,6 +10,9 @@
 @use '_components/video_block';
 @use '_components/our_services';
 @use '_components/articles-block';
+@use '_components/door_page';
+@use '_components/product_card';
+@use '_components/doorPage_video';
 
 // 1. Inter (Variable Font)
 @font-face {

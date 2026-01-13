@@ -2,60 +2,80 @@
 
 .company-video-block {
     position: relative;
-    padding: clamp(60px, 8vw, 100px) clamp(20px, 2vw, 40px);
+    padding: 8vw 2vw;
     background-color: var.$light-yellow;
     
+    @media (max-width: 500px) {
+        padding: 12vw 4vw;
+    }
+    
     &__container {
-        max-width: 1400px;
+        max-width: 100%;
         margin: 0 auto;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: clamp(40px, 5vw, 80px);
+        gap: 5vw;
         align-items: center;
         
         @media (max-width: 968px) {
             grid-template-columns: 1fr;
+            gap: 6vw;
         }
     }
     
     &__content {
-        padding-right: clamp(0px, 3vw, 40px);
+        padding-right: 3vw;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5vw;
         
         @media (max-width: 968px) {
             padding-right: 0;
             order: 2;
-        }
-        
-        > * + * {
-            margin-top: clamp(20px, 2.5vw, 35px);
+            gap: 4vw;
         }
     }
     
     &__title {
-        font-size: clamp(2.25rem, 5vw, 4.5rem); 
+        font-size: 5vw;
         font-weight: 700;
         color: var.$light-brown;
         margin: 0;
         line-height: 1.1;
-        margin-bottom: 20px;
+        
+        @media (max-width: 500px) {
+            font-size: 8vw;
+        }
     }
     
     &__subtitle {
-        font-size: clamp(1rem, 1.5vw, 1.25rem);
+        font-size: 1.5vw;
         font-weight: 400;
         color: var.$dark-text;
         margin: 0;
         line-height: 1.5;
+        
+        @media (max-width: 500px) {
+            font-size: 4vw;
+        }
     }
     
     &__description {
-        font-size: clamp(0.875rem, 1.2vw, 1rem);
+        font-size: 1.2vw;
         line-height: 1.7;
         color: var.$dark-text;
         margin: 0;
         
+        @media (max-width: 500px) {
+            font-size: 3.8vw;
+        }
+        
         p {
-            margin: 0 0 clamp(12px, 1.2vw, 18px) 0;
+            margin: 0 0 1.2vw 0;
+            
+            @media (max-width: 500px) {
+                margin: 0 0 3vw 0;
+            }
             
             &:last-child {
                 margin-bottom: 0;
@@ -65,19 +85,28 @@
     
     &__button {
         display: inline-block;
-        padding: clamp(12px, 1.2vw, 18px) clamp(28px, 3vw, 48px);
+        padding: 1.2vw 3vw;
         background-color: transparent;
         color: #000;
         border: 2px solid #000;
-        font-size: clamp(0.875rem, 1.1vw, 1rem); // 14px -> 16px
+        font-size: 1.1vw;
         font-weight: 600;
         text-decoration: none;
         text-transform: uppercase;
-        letter-spacing: clamp(0.5px, 0.1vw, 1.5px);
+        letter-spacing: 0.1vw;
         transition: all 0.3s ease;
         cursor: pointer;
         line-height: 1;
         white-space: nowrap;
+        text-align: center;
+        width: 14vw;
+        
+        @media (max-width: 500px) {
+            padding: 3vw 6vw;
+            font-size: 3.5vw;
+            letter-spacing: 0.2vw;
+            width: 38vw;
+        }
         
         &:hover {
             background-color: var.$brown;
@@ -91,7 +120,6 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
         }
         
-        // Заполненная версия кнопки
         &--filled {
             background-color: #000;
             color: #fff;
@@ -102,7 +130,6 @@
         }
     }
     
-    // Медиа контейнер
     &__media {
         position: relative;
         aspect-ratio: 16 / 10;
@@ -119,7 +146,6 @@
         }
     }
     
-    // Видео
     &__video {
         width: 100%;
         height: 100%;
@@ -128,14 +154,13 @@
         cursor: pointer;
     }
     
-    // Кнопка Play
     &__play-button {
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: clamp(60px, 6vw, 90px);
-        height: clamp(60px, 6vw, 90px);
+        width: 6vw;
+        height: 6vw;
         background: rgba(255, 255, 255, 0.9);
         border: none;
         border-radius: 50%;
@@ -147,6 +172,11 @@
         color: #000;
         z-index: 10;
         padding: 0;
+        
+        @media (max-width: 500px) {
+            width: 12vw;
+            height: 12vw;
+        }
         
         svg {
             width: 100%;
@@ -170,7 +200,6 @@
         }
     }
     
-    // Скрытие кнопки play при воспроизведении
     &__media.is-playing &__play-button {
         opacity: 0;
         pointer-events: none;
@@ -178,11 +207,6 @@
     }
 }
 
-// ================================================
-// Дополнительные утилиты
-// ================================================
-
-// Модификатор для темного фона
 .company-video-block--dark {
     .company-video-block__title,
     .company-video-block__subtitle,
@@ -201,14 +225,13 @@
     }
 }
 
-// Модификатор для реверсивного расположения
 .company-video-block--reverse {
     .company-video-block__container {
         @media (min-width: 969px) {
             .company-video-block__content {
                 order: 2;
                 padding-right: 0;
-                padding-left: clamp(0px, 3vw, 40px);
+                padding-left: 3vw;
             }
             
             .company-video-block__media {
@@ -218,13 +241,9 @@
     }
 }
 
-// ================================================
-// Контейнер с ограничением ширины (опционально)
-// ================================================
-
 .company-video-block--contained {
     .company-video-block__container {
-        max-width: clamp(320px, 90vw, 1400px);
+        max-width: 90vw;
+        margin: 0 auto;
     }
 }
-

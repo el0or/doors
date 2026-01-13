@@ -132,6 +132,29 @@ add_action('wp_enqueue_scripts', function () {
       '1.0.0',
       true
   );
+
+    wp_enqueue_script(
+        'door-page-reviews',
+        get_stylesheet_directory_uri() . '/assets/js/door-page-reviews.js',
+        [],
+        '1.0.0',
+        true
+    );
+
+    wp_enqueue_script(
+        'door-page-tabs',
+        get_stylesheet_directory_uri() . '/assets/js/door-page-tabs.js',
+        [],
+        '1.0.0',
+        true
+    );
+    wp_enqueue_script(
+        'product-gallery-js', 
+        get_stylesheet_directory_uri() . '/assets/js/product-gallery.js',
+        [], 
+        '1.0.0', 
+        true
+    );
 });
 
 function rmn_custom_mime_types( $mimes ) {
