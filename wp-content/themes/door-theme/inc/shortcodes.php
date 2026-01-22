@@ -11,6 +11,8 @@ require_once get_template_directory() . '/inc/shortcodes/customer_reviews.php';
 require_once get_template_directory() . '/inc/shortcodes/product_card.php';
 require_once get_template_directory() . '/inc/shortcodes/door_tabs.php';
 require_once get_template_directory() . '/inc/shortcodes/doorPage_video.php';
+require_once get_template_directory() . '/inc/shortcodes/contact_block.php';
+require_once get_template_directory() . '/inc/shortcodes/catalog_block.php';
 
 /**
  * Пример: [door_info text="Привет"]

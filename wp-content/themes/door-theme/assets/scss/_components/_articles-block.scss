@@ -2,8 +2,7 @@
 
 .articles-block {
     width: 100%;
-    padding: 6.25vw 2.5vw;
-    background: var.$white;
+    padding: 4vw 2.5vw;
 
     @media (max-width: 768px) {
         padding: 5vw 2vw;
@@ -18,97 +17,65 @@
         text-align: left;
         line-height: 1.2;
         font-weight: 700;
-        font-size: 6.6vw;
+        font-size: 3vw;
+        text-align: left;
+        margin-bottom: 3.5vw;
         
         @media (max-width: 500px) {
             font-size: 8vw;
         }
     }
 
-    .articles-caption {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 4vw;
-        gap: 2.5vw;
+    // .articles-view-all {
+    //     display: inline-flex;
+    //     align-items: center;
+    //     gap: 1vw;
+    //     font-size: 1.5vw;
+    //     font-weight: 500;
+    //     color: var.$black-text;
+    //     text-decoration: none;
+    //     white-space: nowrap;
+    //     transition: all 0.3s ease;
+    //     cursor: pointer;
 
-        @media (max-width: 1024px) {
-            flex-direction: column;
-            align-items: flex-start;
-            margin-bottom: 3vw;
-        }
+    //     @media (max-width: 1024px) {
+    //         align-self: flex-end;
+    //     }
 
-        @media (max-width: 768px) {
-            margin-bottom: 3vw;
-            gap: 2vw;
-        }
-
-        p {
-            font-size: 3vw;
-            color: var.$grey;
-            margin: 0;
-            line-height: 1.5;
-            
-            @media (max-width: 768px) {
-                font-size: 3.5vw;
-            }
-            
-            @media (max-width: 500px) {
-                font-size: 4.5vw;
-            }
-        }
-    }
-
-    .articles-view-all {
-        display: inline-flex;
-        align-items: center;
-        gap: 1vw;
-        font-size: 1.5vw;
-        font-weight: 500;
-        color: var.$black-text;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: all 0.3s ease;
-        cursor: pointer;
-
-        @media (max-width: 1024px) {
-            align-self: flex-end;
-        }
-
-        @media (max-width: 768px) {
-            font-size: 2.5vw;
-            gap: 1.5vw;
-        }
+    //     @media (max-width: 768px) {
+    //         font-size: 2.5vw;
+    //         gap: 1.5vw;
+    //     }
         
-        @media (max-width: 500px) {
-            font-size: 4vw;
-            gap: 2vw;
-        }
+    //     @media (max-width: 500px) {
+    //         font-size: 4vw;
+    //         gap: 2vw;
+    //     }
 
-        svg {
-            width: 2vw;
-            height: 2vw;
-            transition: transform 0.3s ease;
+    //     svg {
+    //         width: 2vw;
+    //         height: 2vw;
+    //         transition: transform 0.3s ease;
             
-            @media (max-width: 768px) {
-                width: 3vw;
-                height: 3vw;
-            }
+    //         @media (max-width: 768px) {
+    //             width: 3vw;
+    //             height: 3vw;
+    //         }
             
-            @media (max-width: 500px) {
-                width: 5vw;
-                height: 5vw;
-            }
-        }
+    //         @media (max-width: 500px) {
+    //             width: 5vw;
+    //             height: 5vw;
+    //         }
+    //     }
 
-        &:hover {
-            color: var.$dark-yellow;
+    //     &:hover {
+    //         color: var.$dark-yellow;
 
-            svg {
-                transform: translateX(0.5vw);
-            }
-        }
-    }
+    //         svg {
+    //             transform: translateX(0.5vw);
+    //         }
+    //     }
+    // }
 
     .articles-card-container {
         width: 100%;
@@ -282,7 +249,7 @@
                 justify-content: center;
                 width: 100%;
                 padding: 1vw 1.5vw;
-                ыfont-size: 0.8vw;
+                font-size: 0.8vw;
                 font-weight: 600;
                 color: var.$black-text;
                 background: transparent;

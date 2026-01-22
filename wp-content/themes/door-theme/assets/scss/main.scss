@@ -1,5 +1,5 @@
 
-@use 'variables';
+@use 'variables' as var;
 @use 'mixins';
 @use '_components/header';
 @use '_components/footer';
@@ -13,6 +13,8 @@
 @use '_components/door_page';
 @use '_components/product_card';
 @use '_components/doorPage_video';
+@use '_components/contact_block';
+@use '_components/catalog_block';
 
 // 1. Inter (Variable Font)
 @font-face {
@@ -112,4 +114,8 @@ body.menu-open {
   overflow: hidden;
   height: 100%;
   position: fixed;
+}
+
+.site-main {
+    background-color: var.$light-yellow;
 }

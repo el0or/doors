@@ -28,9 +28,9 @@
             ?>
             
             <div class="header-icons__mobile mobile-dropdown__item">
-                <button class="header-icon" data-title="Сравнение">
+                <!-- <button class="header-icon" data-title="Сравнение">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
-                </button>
+                </button> -->
                 <button class="header-icon" data-title="Избранное">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                 </button>
@@ -105,9 +105,9 @@
                 </form>
 
                 <div class="header-icons">
-                    <button class="header-icon" data-title="Сравнение">
+                    <!-- <button class="header-icon" data-title="Сравнение">
                         <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
-                    </button>
+                    </button> -->
                     <button class="header-icon" data-title="Избранное">
                         <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                     </button>

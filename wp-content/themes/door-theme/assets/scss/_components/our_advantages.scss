@@ -2,8 +2,8 @@
 
 .section-our-advantages{
     font-family: var.$font-nunito-sans;
-    padding: 2.5vw 2.5vw 5vw 2.5vw;
-    background-color: var.$light-yellow;
+    padding: 4vw 2.5vw;
+    background-color: var.$white;
     display: flex;
     flex-direction: column;
     gap: 2.5vw;
@@ -13,16 +13,10 @@
         text-align: center;
         line-height: 1.2;
         font-weight: 700;
-        font-size: 6.6vw;
-        @media (max-width:500px) {
-            display: none;
-        }
+        font-size: 3vw;
     }
 
     .cont{
-        display: grid;
-        grid-template-columns: 4fr 1fr;
-        gap: 2vw;
         @media (max-width:830px) {
             display: flex;
             flex-direction: column;
@@ -79,6 +73,7 @@
         border-left: 6px solid var.$dark-yellow;
         height: auto;
         box-sizing: border-box;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
 
         @media (max-width:768px) {
             padding: 4vw 4vw 6vw 4.5vw;
