@@ -16,110 +16,130 @@
   }
 
   .head {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 2vw;
+    row-gap: 0.4vw;
+
+    align-items: start;
     justify-content: space-between;
-    gap: 2vw;
     margin-bottom: 0.8vw;
 
     @media (max-width: 768px) {
       margin-bottom: 5vw;
+      row-gap: 1vw;
     }
 
     @media (max-width: 500px) {
-      flex-direction: column;
-      gap: 3vw;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      row-gap: 3vw;
       margin-bottom: 6vw;
     }
-  }
 
-  .title {
-    font-family: var.$font-noto-sans;
-    font-weight: 700;
-    line-height: 1.15;
-    font-size: 3vw;
-    margin: 0 0 0.2vw;
+    .title {
+      grid-column: 1;
+      grid-row: 1;
 
-    @media (max-width: 768px) {
-      font-size: 5vw;
-      margin-bottom: 1.2vw;
-    }
-
-    @media (max-width: 500px) {
-      font-size: 8vw;
-      margin-bottom: 2vw;
-    }
-  }
-
-  .subtitle {
-    font-family: var.$font-inter;
-    font-size: 1vw;
-    line-height: 1.3;
-    opacity: 0.75;
-    margin: 0 0 2vw;
-
-    @media (max-width: 768px) {
-      font-size: 2.6vw;
-    }
-
-    @media (max-width: 500px) {
-      font-size: 4.2vw;
-    }
-  }
-
-  .see-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8vw;
-
-    padding: 0.9vw 1.1vw;
-    border-radius: 0.8vw;
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    background: transparent;
-
-    font-family: var.$font-inter;
-    font-size: 0.95vw;
-    color: var.$black;
-    text-decoration: none;
-    white-space: nowrap;
-
-    transition: all 0.2s ease;
-
-    @media (max-width: 768px) {
-      font-size: 2.6vw;
-      padding: 2vw 2.5vw;
-      border-radius: 2vw;
-      gap: 2vw;
-    }
-
-    @media (max-width: 500px) {
-      align-self: flex-end;
-      font-size: 4vw;
-      padding: 3vw 4vw;
-      border-radius: 3vw;
-    }
-
-    img {
-      width: 1.1vw;
-      height: 1.1vw;
+      font-family: var.$font-noto-sans;
+      font-weight: 700;
+      line-height: 1.15;
+      font-size: 3vw;
+      margin: 0 0 0.2vw;
 
       @media (max-width: 768px) {
-        width: 3.2vw;
-        height: 3.2vw;
+        font-size: 5vw;
+        margin-bottom: 1.2vw;
       }
 
       @media (max-width: 500px) {
-        width: 4.5vw;
-        height: 4.5vw;
+        font-size: 8vw;
+        margin-bottom: 2vw;
       }
     }
 
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      background: rgba(255, 255, 255, 0.35);
+    .subtitle {
+      grid-column: 1;
+      grid-row: 2;
+
+      font-family: var.$font-inter;
+      font-size: 1vw;
+      line-height: 1.3;
+      opacity: 0.75;
+      margin: 0; // лучше чтобы отступом управлял grid
+
+      @media (max-width: 768px) {
+        font-size: 2.6vw;
+      }
+
+      @media (max-width: 500px) {
+        font-size: 4.2vw;
+      }
+    }
+
+    .see-all {
+      grid-column: 2;
+      grid-row: 1 / span 2; // занимает высоту title+subtitle
+      align-self: center;
+
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8vw;
+
+      padding: 0.9vw 1.1vw;
+      border-radius: 0.8vw;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      background: transparent;
+
+      font-family: var.$font-inter;
+      font-size: 0.95vw;
+      color: var.$black;
+      text-decoration: none;
+      white-space: nowrap;
+
+      transition: all 0.2s ease;
+
+      @media (max-width: 768px) {
+        font-size: 2.6vw;
+        padding: 2vw 2.5vw;
+        border-radius: 2vw;
+        gap: 2vw;
+      }
+
+      @media (max-width: 500px) {
+        grid-column: 1;
+        grid-row: 3;
+        align-self: flex-start;
+        max-width: 42vw;
+        font-size: 4vw;
+        padding: 3vw 4vw;
+        border-radius: 3vw;
+      }
+
+      img {
+        width: 1.1vw;
+        height: 1.1vw;
+
+        @media (max-width: 768px) {
+          width: 3.2vw;
+          height: 3.2vw;
+        }
+
+        @media (max-width: 500px) {
+          width: 4.5vw;
+          height: 4.5vw;
+        }
+      }
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.35);
+      }
     }
   }
+
 
   .cards {
     display: grid;

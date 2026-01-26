@@ -13,6 +13,10 @@ require_once get_template_directory() . '/inc/shortcodes/door_tabs.php';
 require_once get_template_directory() . '/inc/shortcodes/doorPage_video.php';
 require_once get_template_directory() . '/inc/shortcodes/contact_block.php';
 require_once get_template_directory() . '/inc/shortcodes/catalog_block.php';
+require_once get_template_directory() . '/inc/shortcodes/pagination.php';
+require_once get_template_directory() . '/inc/shortcodes/about_doors.php';
+require_once get_template_directory() . '/inc/shortcodes/doorPage_cards.php';
+require_once get_template_directory() . '/inc/shortcodes/blog.php';
 
 /**
  * Пример: [door_info text="Привет"]

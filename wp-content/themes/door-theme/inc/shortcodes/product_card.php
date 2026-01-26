@@ -2,13 +2,14 @@
 if (!defined('ABSPATH')) { exit; }
 
 add_shortcode('product_section', function($atts, $content = null) {
-    return '<div class="product-section">'. br_clean($content) .'</div>';
+    return '<section class="product-section">'. br_clean($content) .'</section>';
 });
 
 add_shortcode('product_gallery', function($atts, $content = null) {
     return '<div class="product-gallery-container">'. br_clean($content) .'</div>';
 });
 
+/* LEFT: gallery */
 add_shortcode('main_image_wrapper', function($atts, $content = null) {
     return '<div class="main-image-wrapper">'. br_clean($content) .'</div>';
 });
@@ -45,21 +46,17 @@ add_shortcode('gallery_navigation', function($atts, $content = null) {
         $atts
     );
 
-    $prev_svg = !empty($atts['arrow_prev']) 
+    $prev_svg = !empty($atts['arrow_prev'])
         ? '<img src="'. esc_url($atts['arrow_prev']) .'" alt="Предыдущее">'
         : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2"/></svg>';
 
-    $next_svg = !empty($atts['arrow_next']) 
+    $next_svg = !empty($atts['arrow_next'])
         ? '<img src="'. esc_url($atts['arrow_next']) .'" alt="Следующее">'
         : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/></svg>';
 
     return '
-        <button class="gallery-nav prev" aria-label="Предыдущее изображение">
-            '. $prev_svg .'
-        </button>
-        <button class="gallery-nav next" aria-label="Следующее изображение">
-            '. $next_svg .'
-        </button>
+        <button class="gallery-nav prev" type="button" aria-label="Предыдущее изображение">'. $prev_svg .'</button>
+        <button class="gallery-nav next" type="button" aria-label="Следующее изображение">'. $next_svg .'</button>
     ';
 });
 
@@ -100,110 +97,169 @@ add_shortcode('thumbnail_navigation', function($atts, $content = null) {
         $atts
     );
 
-    $prev_svg = !empty($atts['arrow_prev']) 
+    $prev_svg = !empty($atts['arrow_prev'])
         ? '<img src="'. esc_url($atts['arrow_prev']) .'" alt="Предыдущие">'
         : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2"/></svg>';
 
-    $next_svg = !empty($atts['arrow_next']) 
+    $next_svg = !empty($atts['arrow_next'])
         ? '<img src="'. esc_url($atts['arrow_next']) .'" alt="Следующие">'
         : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/></svg>';
 
     return '
-        <button class="thumbnail-nav prev" aria-label="Предыдущие миниатюры">
-            '. $prev_svg .'
-        </button>
+        <button class="thumbnail-nav prev" type="button" aria-label="Предыдущие миниатюры">'. $prev_svg .'</button>
         <div class="thumbnails-content">'. br_clean($content) .'</div>
-        <button class="thumbnail-nav next" aria-label="Следующие миниатюры">
-            '. $next_svg .'
-        </button>
+        <button class="thumbnail-nav next" type="button" aria-label="Следующие миниатюры">'. $next_svg .'</button>
     ';
 });
 
-add_shortcode('info_block', function($atts, $content = null) {
-    return '<div class="info-block">'. br_clean($content) .'</div>';
+/* =========================
+   RIGHT: INFO (НОВОЕ)
+========================= */
+add_shortcode('product_info', function($atts, $content = null) {
+    return '<div class="product-info">'. br_clean($content) .'</div>';
 });
 
-add_shortcode('info_block_head', function($atts, $content = null) {
-    $atts = shortcode_atts(
-        [
-            'heart' => '',
-            'comparison' => '',
-            'price' => ''
-        ],
-        $atts
-    );
-
-    return '<div class="info-block__head"> 
-                <p class="info-block__price">'. esc_html($atts['price']) .'</p>
-                <div class="info-block__icons">
-                    <img class="info-block__comparison" src="'. esc_url($atts['comparison']) .'" alt="Comparison" title="Сравнить">
-                    <img class="info-block__heart" src="'. esc_url($atts['heart']) .'" alt="Heart" title="Сердце">
-                </div>
-            </div>';
+/* badges */
+add_shortcode('info_badges', function($atts, $content = null) {
+    return '<div class="info-badges">'. br_clean($content) .'</div>';
 });
 
-add_shortcode('info_block_content', function($atts, $content = null) {
-    $atts = shortcode_atts(
-        [
-            'rating' => '',
-            'star' => '',
-            'delivery' => '',
-            'payment' => '',
-            'status_text' => 'Есть в наличии'
-        ],
-        $atts
-    );
-
-    return '<div class="info-block__content"> 
-                <div class="info-block__rating-cont">
-                    <div class="rating">
-                        <img src="'. esc_url($atts['star']) .'" alt="Star" title="Звезда">
-                        <p>'. esc_html($atts['rating']) .'</p>
-                    </div>
-                    <div class="status">
-                        <div class="green-dot"></div>
-                        <p>'. esc_html($atts['status_text']) .'</p>
-                    </div>
-                </div>
-                <p class="info-block__delivery"><b>Доставка:</b> '. esc_html($atts['delivery']) .'</p>
-                <p class="info-block__payment"><b>Оплата:</b> '. esc_html($atts['payment']) .'</p>
-            </div>';
+add_shortcode('info_badge', function($atts, $content = null) {
+    // если надо “зелёный” бейдж — просто оберни содержимое в [info_badge_green]...[/info_badge_green]
+    return '<span class="badge">'. esc_html($content) .'</span>';
 });
 
-add_shortcode('info_block_buttons', function($atts, $content = null) {
-    return '<div class="info-block__buttons">'. br_clean($content) .'</div>';
+add_shortcode('info_badge_green', function($atts, $content = null) {
+    return '<span class="badge badge--green">'. esc_html($content) .'</span>';
 });
 
-add_shortcode('info_block_button_primary', function($atts, $content = null) {
-    $atts = shortcode_atts(['text' => 'Купить в 1 клик'], $atts);
-    return '<button class="info-block__button-primary">'. esc_html($atts['text']) .'</button>';
+/* title */
+add_shortcode('info_title', function($atts, $content = null) {
+    return '<h1 class="info-title">'. esc_html($content) .'</h1>';
 });
 
-add_shortcode('info_block_button_secondary', function($atts, $content = null) {
-    $atts = shortcode_atts(['text' => 'В корзину'], $atts);
-    return '<button class="info-block__button-secondary">'. esc_html($atts['text']) .'</button>';
+/* rating row */
+add_shortcode('info_rating_row', function($atts, $content = null) {
+    return '<div class="info-rating-row">'. br_clean($content) .'</div>';
 });
 
-add_shortcode('info_block_phone', function($atts, $content = null) {
-    $atts = shortcode_atts(['number' => '8 (000) 000-00-00'], $atts);
-    return '<a href="tel:'. str_replace([' ', '(', ')', '-'], '', esc_attr($atts['number'])) .'" class="info-block__phone">'. esc_html($atts['number']) .'</a>';
+add_shortcode('info_stars', function($atts, $content = null) {
+    return '<div class="stars">'. br_clean($content) .'</div>';
 });
 
-add_shortcode('info_block_location', function($atts, $content = null) {
-    $atts = shortcode_atts(['text' => 'Куда?'], $atts);
-    return '<div class="info-block__location">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/></svg>
-                <p>'. esc_html($atts['text']) .'</p>
-            </div>';
+/* одна звезда (картинка) */
+add_shortcode('info_star', function($atts, $content = null) {
+    $atts = shortcode_atts(['image' => '', 'alt' => 'star'], $atts);
+    return '<img src="'. esc_url($atts['image']) .'" alt="'. esc_attr($atts['alt']) .'">';
 });
 
-add_shortcode('info_block_delivery_calc', function($atts, $content = null) {
-    $atts = shortcode_atts(['text' => 'Рассчитать доставку и установку'], $atts);
-    return '<button class="info-block__delivery-calc">'. esc_html($atts['text']) .'</button>';
+add_shortcode('info_reviews', function($atts, $content = null) {
+    return '<span class="reviews">'. esc_html($content) .'</span>';
 });
 
-add_shortcode('product_title', function($atts, $content = null) {
-    return '<h4 class="product-title">'. esc_html($content) .'</h4>';
+add_shortcode('info_review_link', function($atts, $content = null) {
+    $atts = shortcode_atts(['href' => '#'], $atts);
+    return '<a class="leave-review" href="'. esc_url($atts['href']) .'">'. esc_html($content) .'</a>';
+});
+
+/* price */
+add_shortcode('info_price_row', function($atts, $content = null) {
+    return '<div class="price-row">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_price', function($atts, $content = null) {
+    return '<div class="price">'. esc_html($content) .'</div>';
+});
+
+add_shortcode('info_old_price', function($atts, $content = null) {
+    return '<div class="old-price">'. esc_html($content) .'</div>';
+});
+
+add_shortcode('info_saving', function($atts, $content = null) {
+    return '<div class="saving">'. esc_html($content) .'</div>';
+});
+
+/* card with buttons + meta */
+add_shortcode('info_card', function($atts, $content = null) {
+    return '<div class="info-card">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_buttons', function($atts, $content = null) {
+    return '<div class="info-buttons">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_button_primary', function($atts, $content = null) {
+    // кнопка без атрибутов, текст из контента
+    return '<button class="info-button info-button--primary" type="button">'. esc_html($content) .'</button>';
+});
+
+add_shortcode('info_button_secondary', function($atts, $content = null) {
+    return '<button class="info-button info-button--secondary" type="button">'. esc_html($content) .'</button>';
+});
+
+add_shortcode('info_secondary_actions', function($atts, $content = null) {
+    return '<div class="secondary-actions">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_favorite', function($atts, $content = null) {
+    $atts = shortcode_atts(['href' => ''], $atts);
+
+    if (!empty($atts['href'])) {
+        return '<a class="fav" href="'. esc_url($atts['href']) .'">'. esc_html($content) .'</a>';
+    }
+
+    return '<button class="fav" type="button">'. esc_html($content) .'</button>';
+});
+
+add_shortcode('info_share', function($atts, $content = null) {
+    $atts = shortcode_atts(['href' => ''], $atts);
+
+    if (!empty($atts['href'])) {
+        return '<a class="share" href="'. esc_url($atts['href']) .'" aria-label="Поделиться"></a>';
+    }
+
+    return '<button class="share" type="button" aria-label="Поделиться"><img src="/wp-content/themes/door-theme/assets/images/catalog/SVG.svg"</button>';
+});
+
+add_shortcode('info_list', function($atts, $content = null) {
+    return '<div class="info-list">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_list_item', function($atts, $content = null) {
+    return '<div class="info-list__item">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_list_icon', function($atts, $content = null) {
+    // иконку кладёшь как текст/эмодзи/inline svg в контент
+    return '<div class="info-list__icon">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_list_text', function($atts, $content = null) {
+    return '<div class="info-list__text">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('info_list_title', function($atts, $content = null) {
+    return '<p class="info-list__title">'. esc_html($content) .'</p>';
+});
+
+add_shortcode('info_list_desc', function($atts, $content = null) {
+    return '<p class="info-list__desc">'. esc_html($content) .'</p>';
+});
+
+add_shortcode('feature_grid', function($atts, $content = null) {
+    return '<div class="feature-grid">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('feature_item', function($atts, $content = null) {
+    return '<div class="feature">'. br_clean($content) .'</div>';
+});
+
+add_shortcode('feature_value', function($atts, $content = null) {
+    return '<p class="feature__value">'. esc_html($content) .'</p>';
+});
+
+add_shortcode('feature_label', function($atts, $content = null) {
+    return '<p class="feature__label">'. esc_html($content) .'</p>';
 });
 
 

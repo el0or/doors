@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .section_header {
   font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
   color: #212529;
@@ -68,7 +69,6 @@
 .section_header .header__bottom {
   position: relative;
   width: 100%;
-  border-top: 0.1vw solid rgba(0, 0, 0, 0.1);
 }
 .section_header .header-bottom-inner {
   position: relative;
@@ -81,7 +81,12 @@
   margin: 0 auto;
 }
 .section_header .header-bottom-inner .logo {
-  font-size: 2vw;
+  font-size: 1.6vw;
+  font-weight: 600;
+}
+.section_header .header-bottom-inner .logo p {
+  font-size: 1vw;
+  color: #646464;
 }
 .section_header .header-bottom-wrapper {
   display: flex;
@@ -260,15 +265,17 @@
     display: none !important;
   }
   .section_header .logo {
-    display: none;
+    font-size: 6vw;
+  }
+  .section_header .logo p {
+    font-size: 4vw;
   }
   .section_header .mobile-header {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    height: 12vw;
-    padding: 0 4vw;
-    background: #FDF7EA;
+    justify-content: space-between;
+    padding: 4vw;
+    background: white;
     position: relative;
     z-index: 1000;
   }
@@ -291,10 +298,10 @@
   .section_header .mobile-dropdown {
     display: none;
     position: fixed;
-    top: 12vw;
+    top: 0;
     right: 0;
     width: 85vw;
-    height: calc(100vh - 12vw);
+    height: 100vh;
     background: white;
     flex-direction: column;
     padding: 6vw 4vw;
@@ -914,25 +921,32 @@
   }
 }
 .section-popular-doors .head {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 2vw;
+  row-gap: 0.4vw;
+  align-items: start;
   justify-content: space-between;
-  gap: 2vw;
   margin-bottom: 0.8vw;
 }
 @media (max-width: 768px) {
   .section-popular-doors .head {
     margin-bottom: 5vw;
+    row-gap: 1vw;
   }
 }
 @media (max-width: 500px) {
   .section-popular-doors .head {
-    flex-direction: column;
-    gap: 3vw;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: 3vw;
     margin-bottom: 6vw;
   }
 }
-.section-popular-doors .title {
+.section-popular-doors .head .title {
+  grid-column: 1;
+  grid-row: 1;
   font-family: "Noto Sans", Arial, Helvetica, sans-serif;
   font-weight: 700;
   line-height: 1.15;
@@ -940,35 +954,40 @@
   margin: 0 0 0.2vw;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .title {
+  .section-popular-doors .head .title {
     font-size: 5vw;
     margin-bottom: 1.2vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .title {
+  .section-popular-doors .head .title {
     font-size: 8vw;
     margin-bottom: 2vw;
   }
 }
-.section-popular-doors .subtitle {
+.section-popular-doors .head .subtitle {
+  grid-column: 1;
+  grid-row: 2;
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: 1vw;
   line-height: 1.3;
   opacity: 0.75;
-  margin: 0 0 2vw;
+  margin: 0;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .subtitle {
+  .section-popular-doors .head .subtitle {
     font-size: 2.6vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .subtitle {
+  .section-popular-doors .head .subtitle {
     font-size: 4.2vw;
   }
 }
-.section-popular-doors .see-all {
+.section-popular-doors .head .see-all {
+  grid-column: 2;
+  grid-row: 1/span 2;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: 0.8vw;
@@ -984,7 +1003,7 @@
   transition: all 0.2s ease;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .see-all {
+  .section-popular-doors .head .see-all {
     font-size: 2.6vw;
     padding: 2vw 2.5vw;
     border-radius: 2vw;
@@ -992,30 +1011,33 @@
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .see-all {
-    align-self: flex-end;
+  .section-popular-doors .head .see-all {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: flex-start;
+    max-width: 42vw;
     font-size: 4vw;
     padding: 3vw 4vw;
     border-radius: 3vw;
   }
 }
-.section-popular-doors .see-all img {
+.section-popular-doors .head .see-all img {
   width: 1.1vw;
   height: 1.1vw;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .see-all img {
+  .section-popular-doors .head .see-all img {
     width: 3.2vw;
     height: 3.2vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .see-all img {
+  .section-popular-doors .head .see-all img {
     width: 4.5vw;
     height: 4.5vw;
   }
 }
-.section-popular-doors .see-all:hover {
+.section-popular-doors .head .see-all:hover {
   transform: translateY(-1px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
   background: rgba(255, 255, 255, 0.35);
@@ -1607,12 +1629,6 @@
 @media (max-width: 768px) {
   .banner {
     height: 54vh;
-    padding-top: 4vw;
-  }
-}
-@media (max-width: 500px) {
-  .banner {
-    padding-top: 5vw;
   }
 }
 .banner__slider {
@@ -2617,14 +2633,14 @@
   background: #FDF7EA;
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 3vw, 40px);
+  gap: clamp(14px, 2vw, 24px);
 }
 .door-page__tabs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: clamp(10px, 1.2vw, 12px);
   align-items: center;
-  border-bottom: 10px solid #DFBF74;
+  border-bottom: 2px solid #D6D6D6;
 }
 @media (max-width: 768px) {
   .door-page__tabs {
@@ -2645,8 +2661,7 @@
   color: #646464;
   text-align: center;
   padding: clamp(10px, 1.2vw, 12px);
-  border-radius: clamp(8px, 1vw, 10px);
-  background: #F6ECD7;
+  border-radius: clamp(4px, 1vw, 6px);
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -2669,11 +2684,16 @@
   color: #3F3111;
   font-weight: 700;
   background: white;
+  border: 1px solid #646464;
+  border-bottom: 4px solid;
 }
 .door-page__tabs-content {
   position: relative;
   min-height: 200px;
-  padding: 1.2vw;
+  padding: 2vw;
+  background-color: white;
+  border-radius: 0.7vw;
+  border: 1px solid #727273;
 }
 .door-page__tab-panel {
   display: none;
@@ -2925,15 +2945,10 @@
 .product-section {
   padding: 4vw 2.5vw;
 }
-.product-section .product-title {
-  font-weight: 700;
-  font-size: 3vw;
-  padding-bottom: 1.5vw;
-}
 .product-section .product-gallery-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2vw;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.2vw;
   font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
   margin: 0 auto;
 }
@@ -2955,19 +2970,20 @@
 .main-image-wrapper {
   position: relative;
   width: 37vw;
-  overflow: hidden;
   border-radius: 14px;
-  background-color: white;
+  background-color: transparent;
+  overflow: visible;
 }
 @media (max-width: 768px) {
   .main-image-wrapper {
-    width: 50vw;
+    width: 92vw;
     margin: 0 auto;
   }
 }
 .main-image-wrapper .product-images-slider {
-  display: flex;
   position: relative;
+  border-radius: 14px;
+  overflow: hidden;
 }
 .main-image-wrapper .product-images-slider .slide {
   display: none;
@@ -2979,73 +2995,53 @@
 .main-image-wrapper .product-images-slider .slide .main-product-image {
   width: 100%;
   height: auto;
-  object-fit: cover;
-  aspect-ratio: 1/1;
+  object-fit: contain;
+  aspect-ratio: 4/5;
+  display: block;
 }
 @media (max-width: 768px) {
   .main-image-wrapper .product-images-slider .slide .main-product-image {
-    aspect-ratio: 4/5;
+    aspect-ratio: 1/1;
   }
 }
 .main-image-wrapper .gallery-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(255, 255, 255, 0.9);
   border: none;
   border-radius: 50%;
   width: 3vw;
   height: 3vw;
   min-width: 40px;
   min-height: 40px;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
   z-index: 10;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0.6vw 1.6vw rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
 }
 @media (max-width: 768px) {
   .main-image-wrapper .gallery-nav {
     width: 10vw;
     height: 10vw;
-  }
-}
-@media (max-width: 480px) {
-  .main-image-wrapper .gallery-nav {
-    width: 40px;
-    height: 40px;
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 .main-image-wrapper .gallery-nav:hover {
   background-color: rgb(255, 255, 255);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0.8vw 2vw rgba(0, 0, 0, 0.18);
 }
 .main-image-wrapper .gallery-nav.prev {
   left: 1vw;
 }
-@media (max-width: 768px) {
-  .main-image-wrapper .gallery-nav.prev {
-    left: 2vw;
-  }
-}
-@media (max-width: 480px) {
-  .main-image-wrapper .gallery-nav.prev {
-    left: 10px;
-  }
-}
 .main-image-wrapper .gallery-nav.next {
   right: 1vw;
-}
-@media (max-width: 768px) {
-  .main-image-wrapper .gallery-nav.next {
-    right: 2vw;
-  }
-}
-@media (max-width: 480px) {
-  .main-image-wrapper .gallery-nav.next {
-    right: 10px;
-  }
 }
 .main-image-wrapper .gallery-nav svg,
 .main-image-wrapper .gallery-nav img {
@@ -3061,12 +3057,9 @@
     height: 5vw;
   }
 }
-@media (max-width: 480px) {
-  .main-image-wrapper .gallery-nav svg,
-  .main-image-wrapper .gallery-nav img {
-    width: 24px;
-    height: 24px;
-  }
+.main-image-wrapper:hover .gallery-nav {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .thumbnail-gallery {
@@ -3074,7 +3067,7 @@
   align-items: center;
   gap: 1vw;
   position: relative;
-  margin-top: 1.5vw;
+  margin-top: 1.2vw;
 }
 @media (max-width: 768px) {
   .thumbnail-gallery {
@@ -3091,7 +3084,7 @@
 .thumbnail-gallery .thumbnail-nav {
   flex-shrink: 0;
   background-color: white;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 50%;
   width: 2.5vw;
   height: 2.5vw;
@@ -3102,6 +3095,7 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 0.6vw 1.6vw rgba(0, 0, 0, 0.08);
 }
 @media (max-width: 768px) {
   .thumbnail-gallery .thumbnail-nav {
@@ -3109,15 +3103,9 @@
     height: 8vw;
   }
 }
-@media (max-width: 480px) {
-  .thumbnail-gallery .thumbnail-nav {
-    width: 32px;
-    height: 32px;
-  }
-}
 .thumbnail-gallery .thumbnail-nav:hover:not(:disabled) {
-  background-color: #FDF7EA;
-  border-color: #D2A439;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.18);
 }
 .thumbnail-gallery .thumbnail-nav:disabled {
   opacity: 0.3;
@@ -3137,13 +3125,6 @@
     height: 4vw;
   }
 }
-@media (max-width: 480px) {
-  .thumbnail-gallery .thumbnail-nav svg,
-  .thumbnail-gallery .thumbnail-nav img {
-    width: 16px;
-    height: 16px;
-  }
-}
 .thumbnail-gallery .thumbnails-content {
   flex: 1;
   overflow: hidden;
@@ -3155,16 +3136,12 @@
   display: flex;
   gap: 1vw;
   transition: transform 0.3s ease;
-  justify-content: center;
+  justify-content: flex-start;
 }
 @media (max-width: 768px) {
   .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track {
     gap: 2vw;
-  }
-}
-@media (max-width: 480px) {
-  .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track {
-    gap: 10px;
+    justify-content: center;
   }
 }
 .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail {
@@ -3175,449 +3152,423 @@
   min-height: 60px;
   max-width: 100px;
   max-height: 100px;
-  border-radius: 8px;
+  border-radius: 0.7vw;
   overflow: hidden;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 0.15vw solid transparent;
   transition: all 0.3s ease;
+  background: white;
+  box-shadow: 0 0.9vw 2.2vw rgba(0, 0, 0, 0.06);
 }
 @media (max-width: 768px) {
   .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail {
     width: 15vw;
     height: 15vw;
-  }
-}
-@media (max-width: 480px) {
-  .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail {
-    width: 60px;
-    height: 60px;
-    min-width: 55px;
-    min-height: 55px;
+    border-radius: 2vw;
+    border-width: 0.4vw;
   }
 }
 .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail:hover {
-  border-color: #D2A439;
-  opacity: 0.8;
+  border-color: rgba(0, 0, 0, 0.22);
 }
 .thumbnail-gallery .thumbnails-content .thumbnails-wrapper .thumbnails-track .thumbnail.active {
-  border-color: #3F3111;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 0, 0, 0.55);
 }
 
-.info-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6vw;
-  background-color: white;
-  padding: 2vw;
-  border-radius: 14px;
-  height: fit-content;
-}
-@media (max-width: 768px) {
-  .info-block {
-    gap: 4vw;
-    padding: 4vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block {
-    gap: 20px;
-    padding: 20px;
-  }
-}
-
-.info-block__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.info-block__head .info-block__price {
-  font-size: 2.5vw;
-  font-weight: 700;
-  margin: 0;
-}
-@media (max-width: 768px) {
-  .info-block__head .info-block__price {
-    font-size: 6vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__head .info-block__price {
-    font-size: 7vw;
-  }
-}
-.info-block__head .info-block__icons {
-  display: flex;
-  gap: 1vw;
-}
-@media (max-width: 768px) {
-  .info-block__head .info-block__icons {
-    gap: 3vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__head .info-block__icons {
-    gap: 15px;
-  }
-}
-.info-block__head .info-block__icons img {
-  width: 2vw;
-  height: 2vw;
-  min-width: 24px;
-  min-height: 24px;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-@media (max-width: 768px) {
-  .info-block__head .info-block__icons img {
-    width: 6vw;
-    height: 6vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__head .info-block__icons img {
-    width: 24px;
-    height: 24px;
-  }
-}
-.info-block__head .info-block__icons img:hover {
-  opacity: 0.7;
-}
-
-.info-block__content {
+.product-info {
   display: flex;
   flex-direction: column;
   gap: 1vw;
 }
 @media (max-width: 768px) {
-  .info-block__content {
+  .product-info {
     gap: 3vw;
   }
 }
 @media (max-width: 480px) {
-  .info-block__content {
+  .product-info {
     gap: 15px;
   }
 }
-
-.info-block__rating-cont {
+.product-info .info-badges {
   display: flex;
-  gap: 1.5vw;
-  flex-direction: column;
+  gap: 0.7vw;
+  flex-wrap: wrap;
 }
 @media (max-width: 768px) {
-  .info-block__rating-cont {
-    gap: 4vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__rating-cont {
-    gap: 20px;
-  }
-}
-.info-block__rating-cont .rating {
-  display: flex;
-  align-items: center;
-  gap: 0.5vw;
-}
-@media (max-width: 768px) {
-  .info-block__rating-cont .rating {
+  .product-info .info-badges {
     gap: 2vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__rating-cont .rating {
-    gap: 8px;
-  }
-}
-.info-block__rating-cont .rating img {
-  width: 1.5vw;
-  height: 1.5vw;
-  min-width: 20px;
-  min-height: 20px;
-}
-@media (max-width: 768px) {
-  .info-block__rating-cont .rating img {
-    width: 5vw;
-    height: 5vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__rating-cont .rating img {
-    width: 20px;
-    height: 20px;
-  }
-}
-.info-block__rating-cont .rating p {
-  margin: 0;
-  font-size: 1.2vw;
+.product-info .info-badges .badge {
+  font-size: 0.9vw;
   font-weight: 700;
+  padding: 0.45vw 0.8vw;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.75);
 }
 @media (max-width: 768px) {
-  .info-block__rating-cont .rating p {
-    font-size: 4vw;
+  .product-info .info-badges .badge {
+    font-size: 3.2vw;
+    padding: 1.4vw 2.6vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__rating-cont .rating p {
-    font-size: 4.5vw;
+.product-info .info-badges .badge.badge--green {
+  background: rgba(41, 167, 69, 0.14);
+  color: #1c7a34;
+}
+.product-info .info-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: 2.4vw;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #1b1b1b;
+}
+@media (max-width: 768px) {
+  .product-info .info-title {
+    font-size: 6.4vw;
   }
 }
-.info-block__rating-cont .status {
+.product-info .info-rating-row {
   display: flex;
   align-items: center;
-  gap: 0.5vw;
+  gap: 0.8vw;
+  flex-wrap: wrap;
 }
 @media (max-width: 768px) {
-  .info-block__rating-cont .status {
-    gap: 2vw;
+  .product-info .info-rating-row {
+    gap: 2.4vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__rating-cont .status {
-    gap: 8px;
-  }
-}
-.info-block__rating-cont .status .green-dot {
-  width: 0.8vw;
-  height: 0.8vw;
-  min-width: 10px;
-  min-height: 10px;
-  border-radius: 50%;
-  background-color: #4CAF50;
+.product-info .info-rating-row .stars {
+  display: inline-flex;
+  gap: 0.2vw;
 }
 @media (max-width: 768px) {
-  .info-block__rating-cont .status .green-dot {
-    width: 2.5vw;
-    height: 2.5vw;
+  .product-info .info-rating-row .stars {
+    gap: 0.8vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__rating-cont .status .green-dot {
-    width: 10px;
-    height: 10px;
-  }
-}
-.info-block__rating-cont .status p {
-  margin: 0;
-  font-size: 1vw;
+.product-info .info-rating-row .stars img {
+  width: 1.1vw;
+  height: 1.1vw;
 }
 @media (max-width: 768px) {
-  .info-block__rating-cont .status p {
-    font-size: 3.5vw;
+  .product-info .info-rating-row .stars img {
+    width: 4vw;
+    height: 4vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__rating-cont .status p {
-    font-size: 4vw;
-  }
-}
-
-.info-block__delivery,
-.info-block__payment {
-  margin: 0;
-  font-size: 1vw;
-  line-height: 1.5;
-}
-@media (max-width: 768px) {
-  .info-block__delivery,
-  .info-block__payment {
-    font-size: 3.5vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__delivery,
-  .info-block__payment {
-    font-size: 4vw;
-  }
-}
-.info-block__delivery b,
-.info-block__payment b {
+.product-info .info-rating-row .reviews {
+  font-size: 0.95vw;
   font-weight: 700;
-}
-
-.info-block__buttons {
-  display: flex;
-  gap: 1vw;
-  margin-top: 1vw;
+  color: rgba(0, 0, 0, 0.62);
 }
 @media (max-width: 768px) {
-  .info-block__buttons {
-    flex-direction: column;
-    gap: 3vw;
-    margin-top: 3vw;
+  .product-info .info-rating-row .reviews {
+    font-size: 3.4vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__buttons {
-    gap: 15px;
-    margin-top: 15px;
-  }
-}
-
-.info-block__button-primary,
-.info-block__button-secondary {
-  flex: 1;
-  padding: 1vw 2vw;
-  border-radius: 50px;
-  font-size: 1vw;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-}
-@media (max-width: 768px) {
-  .info-block__button-primary,
-  .info-block__button-secondary {
-    padding: 3vw 5vw;
-    font-size: 4vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__button-primary,
-  .info-block__button-secondary {
-    padding: 15px 30px;
-    font-size: 4.5vw;
-  }
-}
-
-.info-block__button-primary {
-  background-color: white;
-  color: #3F3111;
-  border: 2px solid #3F3111;
-}
-.info-block__button-primary:hover {
-  background-color: #FDF7EA;
-}
-
-.info-block__button-secondary {
-  background-color: #3F3111;
-  color: white;
-}
-.info-block__button-secondary:hover {
-  background-color: rgb(22.8375, 17.7625, 6.1625);
-}
-
-.info-block__phone {
-  display: block;
-  text-align: center;
-  font-size: 1.5vw;
+.product-info .info-rating-row .leave-review {
+  font-size: 0.95vw;
   font-weight: 700;
-  color: #3F3111;
-  text-decoration: none;
-  margin-top: 1vw;
+  color: rgba(0, 0, 0, 0.62);
+  text-decoration: underline;
+  text-underline-offset: 0.25vw;
 }
 @media (max-width: 768px) {
-  .info-block__phone {
-    font-size: 5vw;
-    margin-top: 3vw;
+  .product-info .info-rating-row .leave-review {
+    font-size: 3.4vw;
+    text-underline-offset: 1vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__phone {
-    font-size: 5.5vw;
-    margin-top: 15px;
-  }
-}
-.info-block__phone:hover {
+.product-info .info-rating-row .leave-review:hover {
   opacity: 0.8;
 }
-
-.info-block__location {
+.product-info .price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1vw;
+}
+@media (max-width: 768px) {
+  .product-info .price-row {
+    gap: 3vw;
+  }
+}
+.product-info .price-row .price {
+  font-size: 2.9vw;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #1b1b1b;
+}
+@media (max-width: 768px) {
+  .product-info .price-row .price {
+    font-size: 8vw;
+  }
+}
+.product-info .price-row .old-price {
+  font-size: 1.1vw;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.45);
+  text-decoration: line-through;
+}
+@media (max-width: 768px) {
+  .product-info .price-row .old-price {
+    font-size: 4vw;
+  }
+}
+.product-info .saving {
+  margin-top: -0.3vw;
+  font-size: 0.95vw;
+  font-weight: 800;
+  color: #1c7a34;
+}
+@media (max-width: 768px) {
+  .product-info .saving {
+    margin-top: 0;
+    font-size: 3.4vw;
+  }
+}
+.product-info .info-card {
+  background: white;
+  border-radius: 14px;
+  padding: 1.4vw;
+  border: 0.08vw solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0.9vw 2.2vw rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 768px) {
+  .product-info .info-card {
+    padding: 4vw;
+    border-width: 0.2vw;
+  }
+}
+.product-info .info-card .info-buttons {
+  display: flex;
+  gap: 1vw;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-buttons {
+    flex-direction: column;
+    gap: 3vw;
+  }
+}
+.product-info .info-card .info-buttons .info-button {
+  flex: 1;
+  padding: 1vw 1.4vw;
+  border-radius: 0.9vw;
+  font-size: 1vw;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-buttons .info-button {
+    padding: 3vw 5vw;
+    font-size: 4vw;
+    border-radius: 3vw;
+  }
+}
+.product-info .info-card .info-buttons .info-button.info-button--primary {
+  background: #3b2a17;
+  color: #fff;
+}
+.product-info .info-card .info-buttons .info-button.info-button--primary:hover {
+  filter: brightness(0.95);
+}
+.product-info .info-card .info-buttons .info-button.info-button--secondary {
+  background: #FDF7EA;
+  color: #1b1b1b;
+  border: 0.08vw solid rgba(0, 0, 0, 0.14);
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-buttons .info-button.info-button--secondary {
+    border-width: 0.2vw;
+  }
+}
+.product-info .info-card .info-buttons .info-button.info-button--secondary:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+.product-info .info-card .secondary-actions {
+  margin-top: 1vw;
+  display: grid;
+  grid-template-columns: 1fr 3.2vw;
+  gap: 0.8vw;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .secondary-actions {
+    margin-top: 3vw;
+    grid-template-columns: 1fr 12vw;
+    gap: 2.5vw;
+  }
+}
+.product-info .info-card .secondary-actions .fav,
+.product-info .info-card .secondary-actions .share {
+  height: 3.2vw;
+  border-radius: 0.9vw;
+  border: 0.08vw solid rgba(0, 0, 0, 0.14);
+  background: #FDF7EA;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5vw;
-  padding: 1vw;
-  background-color: #FDF7EA;
-  border-radius: 8px;
-  margin-top: 1vw;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
 }
 @media (max-width: 768px) {
-  .info-block__location {
-    gap: 2vw;
-    padding: 3vw;
-    margin-top: 3vw;
+  .product-info .info-card .secondary-actions .fav,
+  .product-info .info-card .secondary-actions .share {
+    height: 12vw;
+    border-radius: 3vw;
+    border-width: 0.2vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__location {
-    gap: 10px;
-    padding: 15px;
-    margin-top: 15px;
-  }
+.product-info .info-card .secondary-actions .fav:hover,
+.product-info .info-card .secondary-actions .share:hover {
+  background: rgba(0, 0, 0, 0.02);
 }
-.info-block__location svg {
-  width: 1.5vw;
-  height: 1.5vw;
-  min-width: 20px;
-  min-height: 20px;
-  color: #3F3111;
+.product-info .info-card .secondary-actions .fav {
+  font-size: 1vw;
+  font-weight: 800;
+  color: #1b1b1b;
 }
 @media (max-width: 768px) {
-  .info-block__location svg {
+  .product-info .info-card .secondary-actions .fav {
+    font-size: 4vw;
+  }
+}
+.product-info .info-card .secondary-actions .share {
+  position: relative;
+}
+.product-info .info-card .info-list {
+  margin-top: 1.2vw;
+  display: grid;
+  gap: 0.9vw;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-list {
+    margin-top: 4vw;
+    gap: 3vw;
+  }
+}
+.product-info .info-card .info-list .info-list__item {
+  display: grid;
+  grid-template-columns: 1.4vw 1fr;
+  gap: 0.9vw;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-list .info-list__item {
+    grid-template-columns: 5vw 1fr;
+    gap: 3vw;
+  }
+}
+.product-info .info-card .info-list .info-list__item .info-list__icon {
+  width: 1.4vw;
+  height: 1.4vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-list .info-list__item .info-list__icon {
     width: 5vw;
     height: 5vw;
   }
 }
-@media (max-width: 480px) {
-  .info-block__location svg {
-    width: 20px;
-    height: 20px;
-  }
-}
-.info-block__location p {
-  margin: 0;
-  font-size: 1vw;
-  color: #3F3111;
-}
-@media (max-width: 768px) {
-  .info-block__location p {
-    font-size: 3.5vw;
-  }
-}
-@media (max-width: 480px) {
-  .info-block__location p {
-    font-size: 4vw;
-  }
-}
-
-.info-block__delivery-calc {
+.product-info .info-card .info-list .info-list__item .info-list__icon svg, .product-info .info-card .info-list .info-list__item .info-list__icon img {
   width: 100%;
-  padding: 1vw 2vw;
-  background-color: #3F3111;
-  color: white;
-  border: none;
-  border-radius: 50px;
-  font-size: 1vw;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 1vw;
+  height: 100%;
+}
+.product-info .info-card .info-list .info-list__item .info-list__text .info-list__title {
+  margin: 0;
+  font-size: 0.98vw;
+  font-weight: 900;
+  color: #1b1b1b;
 }
 @media (max-width: 768px) {
-  .info-block__delivery-calc {
-    padding: 3vw 5vw;
-    font-size: 4vw;
-    margin-top: 3vw;
+  .product-info .info-card .info-list .info-list__item .info-list__text .info-list__title {
+    font-size: 3.6vw;
+  }
+}
+.product-info .info-card .info-list .info-list__item .info-list__text .info-list__desc {
+  margin: 0.2vw 0 0;
+  font-size: 0.95vw;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 768px) {
+  .product-info .info-card .info-list .info-list__item .info-list__text .info-list__desc {
+    margin-top: 1vw;
+    font-size: 3.4vw;
+  }
+}
+.product-info .feature-grid {
+  margin-top: 1.2vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1vw;
+}
+@media (max-width: 768px) {
+  .product-info .feature-grid {
+    margin-top: 4vw;
+    gap: 3vw;
   }
 }
 @media (max-width: 480px) {
-  .info-block__delivery-calc {
-    padding: 15px 30px;
-    font-size: 4.5vw;
-    margin-top: 15px;
+  .product-info .feature-grid {
+    grid-template-columns: 1fr;
   }
 }
-.info-block__delivery-calc:hover {
-  background-color: rgb(22.8375, 17.7625, 6.1625);
+.product-info .feature-grid .feature {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.2vw;
+  border: 0.08vw solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0.9vw 2.2vw rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 768px) {
+  .product-info .feature-grid .feature {
+    padding: 4vw;
+    border-width: 0.2vw;
+  }
+}
+.product-info .feature-grid .feature .feature__value {
+  margin: 0;
+  font-size: 2vw;
+  font-weight: 900;
+  color: #1b1b1b;
+}
+@media (max-width: 768px) {
+  .product-info .feature-grid .feature .feature__value {
+    font-size: 7vw;
+  }
+}
+.product-info .feature-grid .feature .feature__label {
+  margin: 0.5vw 0 0;
+  font-size: 0.95vw;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 768px) {
+  .product-info .feature-grid .feature .feature__label {
+    margin-top: 2vw;
+    font-size: 3.4vw;
+  }
 }
 
+/* =========================
+   LIGHTBOX (оставил как у тебя, но в vw)
+========================= */
 .lightbox-overlay {
   position: fixed;
   top: 0;
@@ -3741,15 +3692,10 @@
 }
 .lightbox-overlay .lightbox-nav:hover {
   background-color: rgb(255, 255, 255);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.9vw 2.4vw rgba(0, 0, 0, 0.3);
 }
 .lightbox-overlay .lightbox-nav.lightbox-prev {
   left: 2vw;
-}
-@media (max-width: 768px) {
-  .lightbox-overlay .lightbox-nav.lightbox-prev {
-    left: 3vw;
-  }
 }
 @media (max-width: 480px) {
   .lightbox-overlay .lightbox-nav.lightbox-prev {
@@ -3759,11 +3705,6 @@
 }
 .lightbox-overlay .lightbox-nav.lightbox-next {
   right: 2vw;
-}
-@media (max-width: 768px) {
-  .lightbox-overlay .lightbox-nav.lightbox-next {
-    right: 3vw;
-  }
 }
 @media (max-width: 480px) {
   .lightbox-overlay .lightbox-nav.lightbox-next {
@@ -4008,397 +3949,59 @@
   text-underline-offset: 0.35vw;
 }
 
-.section-popular-doors {
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
+.catalog-header {
   width: 100%;
-  box-sizing: border-box;
-  color: #000;
-  padding: 4vw 2.5vw;
+  padding: 2vw 2.5vw;
+  background-color: white;
+  border-top: 1px solid #D6D6D6;
+  border-bottom: 1px solid #D6D6D6;
 }
 @media (max-width: 768px) {
-  .section-popular-doors {
-    padding: 6vw 3vw;
+  .catalog-header {
+    padding: 7vw 3vw 7vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors {
-    padding: 8vw 4vw;
+  .catalog-header {
+    padding: 10vw 4vw 10vw;
   }
 }
-.section-popular-doors .head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2vw;
-  margin-bottom: 0.8vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .head {
-    margin-bottom: 5vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .head {
-    flex-direction: column;
-    gap: 3vw;
-    margin-bottom: 6vw;
-  }
-}
-.section-popular-doors .title {
+.catalog-header .catalog-title {
   font-family: "Noto Sans", Arial, Helvetica, sans-serif;
   font-weight: 700;
-  line-height: 1.15;
-  font-size: 3vw;
-  margin: 0 0 0.2vw;
+  line-height: 1.1;
+  font-size: 2.6vw;
+  color: #1E1E1E;
+  margin: 0 0 0.6vw;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .title {
-    font-size: 5vw;
-    margin-bottom: 1.2vw;
+  .catalog-header .catalog-title {
+    font-size: 5.6vw;
+    margin-bottom: 1.6vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .title {
+  .catalog-header .catalog-title {
     font-size: 8vw;
     margin-bottom: 2vw;
   }
 }
-.section-popular-doors .subtitle {
+.catalog-header .catalog-found {
   font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 1vw;
+  font-size: 0.95vw;
   line-height: 1.3;
-  opacity: 0.75;
-  margin: 0 0 2vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .subtitle {
-    font-size: 2.6vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .subtitle {
-    font-size: 4.2vw;
-  }
-}
-.section-popular-doors .see-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8vw;
-  padding: 0.9vw 1.1vw;
-  border-radius: 0.8vw;
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  background: transparent;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 0.95vw;
-  color: #000;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .see-all {
-    font-size: 2.6vw;
-    padding: 2vw 2.5vw;
-    border-radius: 2vw;
-    gap: 2vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .see-all {
-    align-self: flex-end;
-    font-size: 4vw;
-    padding: 3vw 4vw;
-    border-radius: 3vw;
-  }
-}
-.section-popular-doors .see-all img {
-  width: 1.1vw;
-  height: 1.1vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .see-all img {
-    width: 3.2vw;
-    height: 3.2vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .see-all img {
-    width: 4.5vw;
-    height: 4.5vw;
-  }
-}
-.section-popular-doors .see-all:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.35);
-}
-.section-popular-doors .cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5vw;
-}
-@media (max-width: 1024px) {
-  .section-popular-doors .cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .cards {
-    grid-template-columns: 1fr;
-    gap: 4vw;
-  }
-}
-.section-popular-doors .card {
-  background: #ffffff;
-  border-radius: 1vw;
-  overflow: hidden;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .card {
-    border-radius: 2.6vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .card {
-    border-radius: 4vw;
-  }
-}
-.section-popular-doors .card-top {
-  position: relative;
-}
-.section-popular-doors .badge {
-  position: absolute;
-  top: 0.9vw;
-  left: 0.9vw;
-  z-index: 2;
-  padding: 0.4vw 0.7vw;
-  border-radius: 0.6vw;
-  background: rgba(48, 37, 22, 0.88);
-  color: #fff;
-  font-size: 0.85vw;
-  line-height: 1;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .badge {
-    top: 2.2vw;
-    left: 2.2vw;
-    padding: 1.2vw 1.8vw;
-    border-radius: 1.8vw;
-    font-size: 2.5vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .badge {
-    top: 3vw;
-    left: 3vw;
-    padding: 1.6vw 2.4vw;
-    border-radius: 2.2vw;
-    font-size: 3.6vw;
-  }
-}
-.section-popular-doors .card-img {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  display: block;
-}
-.section-popular-doors .card-body {
-  padding: 1vw 1vw 1.1vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .card-body {
-    padding: 2.6vw 2.6vw 3vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .card-body {
-    padding: 4vw 4vw 4.5vw;
-  }
-}
-.section-popular-doors .rating-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5vw;
-  margin-bottom: 0.7vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .rating-row {
-    gap: 1.6vw;
-    margin-bottom: 2.2vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .rating-row {
-    gap: 2vw;
-    margin-bottom: 3vw;
-  }
-}
-.section-popular-doors .stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.18vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .stars {
-    gap: 0.6vw;
-  }
-}
-.section-popular-doors .stars img {
-  width: 0.95vw;
-  height: 0.95vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .stars img {
-    width: 2.8vw;
-    height: 2.8vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .stars img {
-    width: 4vw;
-    height: 4vw;
-  }
-}
-.section-popular-doors .reviews {
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 0.9vw;
-  opacity: 0.65;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .reviews {
-    font-size: 2.6vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .reviews {
-    font-size: 4vw;
-  }
-}
-.section-popular-doors .name {
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 1vw;
-  line-height: 1.25;
-  margin: 0 0 1vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .name {
-    font-size: 2.8vw;
-    margin-bottom: 3vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .name {
-    font-size: 4.4vw;
-    margin-bottom: 4vw;
-  }
-}
-.section-popular-doors .price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8vw;
-  margin-bottom: 1vw;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .price-row {
-    gap: 2.2vw;
-    margin-bottom: 3vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .price-row {
-    gap: 3vw;
-    margin-bottom: 4vw;
-  }
-}
-.section-popular-doors .new-price {
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-weight: 800;
-  font-size: 1.35vw;
+  color: #646464;
   margin: 0;
 }
 @media (max-width: 768px) {
-  .section-popular-doors .new-price {
-    font-size: 3.8vw;
+  .catalog-header .catalog-found {
+    font-size: 2.6vw;
   }
 }
 @media (max-width: 500px) {
-  .section-popular-doors .new-price {
-    font-size: 6vw;
-  }
-}
-.section-popular-doors .old-price {
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 0.95vw;
-  text-decoration: line-through;
-  opacity: 0.55;
-  margin: 0;
-}
-@media (max-width: 768px) {
-  .section-popular-doors .old-price {
-    font-size: 2.8vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .old-price {
+  .catalog-header .catalog-found {
     font-size: 4.2vw;
   }
-}
-.section-popular-doors .add-btn {
-  width: 100%;
-  height: 3.2vw;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7vw;
-  border: 0;
-  border-radius: 0.75vw;
-  background: #3F3111;
-  color: #fff;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
-  font-size: 0.95vw;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-@media (max-width: 1024px) {
-  .section-popular-doors .add-btn {
-    height: 6vw;
-    font-size: 2.4vw;
-    border-radius: 1.8vw;
-    gap: 1.6vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .add-btn {
-    height: 12vw;
-    font-size: 4.2vw;
-    border-radius: 3vw;
-    gap: 2.2vw;
-  }
-}
-.section-popular-doors .add-btn img {
-  width: 1.1vw;
-  height: 1.1vw;
-}
-@media (max-width: 1024px) {
-  .section-popular-doors .add-btn img {
-    width: 3vw;
-    height: 3vw;
-  }
-}
-@media (max-width: 500px) {
-  .section-popular-doors .add-btn img {
-    width: 4.5vw;
-    height: 4.5vw;
-  }
-}
-.section-popular-doors .add-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
 }
 
 .catalog-page {
@@ -4417,62 +4020,120 @@
     padding: 7vw 4vw 10vw;
   }
 }
-
-.catalog-header {
+.catalog-page .catalog-pagination {
   width: 100%;
-  margin-bottom: 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vw;
+  margin-top: 2vw;
 }
 @media (max-width: 768px) {
-  .catalog-header {
-    margin-bottom: 4vw;
+  .catalog-page .catalog-pagination {
+    gap: 2vw;
+    margin-top: 4vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-header {
-    margin-bottom: 6vw;
+  .catalog-page .catalog-pagination {
+    gap: 3vw;
+    margin-top: 6vw;
+    flex-wrap: wrap;
   }
 }
-
-.catalog-title {
-  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  font-size: 2.6vw;
-  color: #1E1E1E;
-  margin: 0 0 0.6vw;
-}
-@media (max-width: 768px) {
-  .catalog-title {
-    font-size: 5.6vw;
-    margin-bottom: 1.6vw;
-  }
-}
-@media (max-width: 500px) {
-  .catalog-title {
-    font-size: 8vw;
-    margin-bottom: 2vw;
-  }
-}
-
-.catalog-found {
+.catalog-page .catalog-pagination .catalog-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9vw 1.2vw;
+  border-radius: 0.7vw;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: transparent;
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: 0.95vw;
-  line-height: 1.3;
-  color: #646464;
-  margin: 0;
+  color: #1E1E1E;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 @media (max-width: 768px) {
-  .catalog-found {
+  .catalog-page .catalog-pagination .catalog-pagination__nav {
+    padding: 2vw 3vw;
+    border-radius: 1.8vw;
     font-size: 2.6vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-found {
-    font-size: 4.2vw;
+  .catalog-page .catalog-pagination .catalog-pagination__nav {
+    padding: 3vw 4vw;
+    border-radius: 2.6vw;
+    font-size: 4vw;
   }
 }
-
-.catalog-body {
+.catalog-page .catalog-pagination .catalog-pagination__nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+.catalog-page .catalog-pagination .catalog-pagination__nav.catalog-pagination__nav--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.catalog-page .catalog-pagination .catalog-pagination__pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-pagination .catalog-pagination__pages {
+    gap: 1.2vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-pagination .catalog-pagination__pages {
+    gap: 2vw;
+  }
+}
+.catalog-page .catalog-pagination .catalog-pagination__pages .catalog-pagination__page {
+  width: 2.4vw;
+  height: 2.4vw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7vw;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: transparent;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  color: #1E1E1E;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-pagination .catalog-pagination__pages .catalog-pagination__page {
+    width: 5.6vw;
+    height: 5.6vw;
+    border-radius: 1.4vw;
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-pagination .catalog-pagination__pages .catalog-pagination__page {
+    width: 10vw;
+    height: 10vw;
+    border-radius: 2.2vw;
+    font-size: 4vw;
+  }
+}
+.catalog-page .catalog-pagination .catalog-pagination__pages .catalog-pagination__page:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+.catalog-page .catalog-pagination .catalog-pagination__pages .catalog-pagination__page.is-active {
+  background: #3F3111;
+  border-color: #3F3111;
+  color: white;
+}
+.catalog-page .catalog-body {
   width: 100%;
   display: grid;
   grid-template-columns: 18vw 1fr;
@@ -4480,28 +4141,21 @@
   align-items: start;
 }
 @media (max-width: 1024px) {
-  .catalog-body {
+  .catalog-page .catalog-body {
     grid-template-columns: 28vw 1fr;
     gap: 3vw;
   }
 }
 @media (max-width: 768px) {
-  .catalog-body {
+  .catalog-page .catalog-body {
     grid-template-columns: 1fr;
     gap: 4vw;
   }
 }
-
-.catalog-sidebar {
+.catalog-page .catalog-body .catalog-sidebar {
   width: 100%;
 }
-
-.catalog-main {
-  width: 100%;
-  min-width: 0;
-}
-
-.catalog-filters {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters {
   width: 100%;
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.12);
@@ -4510,25 +4164,24 @@
   box-sizing: border-box;
 }
 @media (max-width: 1024px) {
-  .catalog-filters {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters {
     padding: 2vw;
     border-radius: 1.6vw;
   }
 }
 @media (max-width: 768px) {
-  .catalog-filters {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters {
     padding: 3vw;
     border-radius: 2.4vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filters {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters {
     padding: 4vw;
     border-radius: 3.2vw;
   }
 }
-
-.catalog-filters-head {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4536,34 +4189,32 @@
   margin-bottom: 1.2vw;
 }
 @media (max-width: 768px) {
-  .catalog-filters-head {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head {
     margin-bottom: 3vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filters-head {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head {
     margin-bottom: 4vw;
   }
 }
-
-.catalog-filters-title {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-title {
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1vw;
   color: #1E1E1E;
 }
 @media (max-width: 768px) {
-  .catalog-filters-title {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-title {
     font-size: 3.2vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filters-title {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-title {
     font-size: 4.6vw;
   }
 }
-
-.catalog-filters-reset {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-reset {
   border: 0;
   background: transparent;
   padding: 0;
@@ -4574,40 +4225,37 @@
   transition: color 0.2s ease;
 }
 @media (max-width: 768px) {
-  .catalog-filters-reset {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-reset {
     font-size: 2.6vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filters-reset {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-reset {
     font-size: 4vw;
   }
 }
-.catalog-filters-reset:hover {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filters-head .catalog-filters-reset:hover {
   color: #D2A439;
 }
-
-/* Filter groups */
-.catalog-filter {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter {
   padding: 1vw 0;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
-.catalog-filter:first-of-type {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter:first-of-type {
   border-top: 0;
   padding-top: 0;
 }
 @media (max-width: 768px) {
-  .catalog-filter {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter {
     padding: 3vw 0;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filter {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter {
     padding: 4vw 0;
   }
 }
-
-.catalog-filter-title {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title {
   width: 100%;
   display: flex;
   align-items: center;
@@ -4622,16 +4270,16 @@
   color: #1E1E1E;
 }
 @media (max-width: 768px) {
-  .catalog-filter-title {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title {
     font-size: 3vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filter-title {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title {
     font-size: 4.4vw;
   }
 }
-.catalog-filter-title::after {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title::after {
   content: "";
   width: 0.9vw;
   height: 0.9vw;
@@ -4645,40 +4293,43 @@
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 @media (max-width: 768px) {
-  .catalog-filter-title::after {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title::after {
     width: 3vw;
     height: 3vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filter-title::after {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title::after {
     width: 4.2vw;
     height: 4.2vw;
   }
 }
-.catalog-filter-title:hover::after {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-title:hover::after {
   opacity: 1;
 }
-
-.catalog-filter.is-open .catalog-filter-title::after {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter.is-open .catalog-filter-title::after {
   transform: rotate(180deg);
 }
-
-.catalog-filter-body {
+.catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-body {
   margin-top: 0.9vw;
+  display: flex;
+  flex-direction: column;
 }
 @media (max-width: 768px) {
-  .catalog-filter-body {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-body {
     margin-top: 2.5vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-filter-body {
+  .catalog-page .catalog-body .catalog-sidebar .catalog-filters .catalog-filter .catalog-filter-body {
     margin-top: 3.2vw;
   }
 }
-
-.catalog-toolbar {
+.catalog-page .catalog-body .catalog-main {
+  width: 100%;
+  min-width: 0;
+}
+.catalog-page .catalog-body .catalog-main .catalog-toolbar {
   width: 100%;
   display: flex;
   align-items: center;
@@ -4692,14 +4343,14 @@
   margin-bottom: 1.5vw;
 }
 @media (max-width: 1024px) {
-  .catalog-toolbar {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar {
     border-radius: 1.4vw;
     padding: 1.8vw 2vw;
     margin-bottom: 3vw;
   }
 }
 @media (max-width: 768px) {
-  .catalog-toolbar {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar {
     flex-wrap: wrap;
     gap: 3vw;
     border-radius: 2.2vw;
@@ -4708,49 +4359,46 @@
   }
 }
 @media (max-width: 500px) {
-  .catalog-toolbar {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar {
     border-radius: 3vw;
     padding: 4vw;
     margin-bottom: 5vw;
   }
 }
-
-.catalog-sort {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort {
   display: flex;
   align-items: center;
   gap: 1vw;
   min-width: 0;
 }
 @media (max-width: 768px) {
-  .catalog-sort {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort {
     gap: 2vw;
     width: 100%;
   }
 }
-
-.catalog-sort-label {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-label {
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: 0.9vw;
   color: #646464;
   white-space: nowrap;
 }
 @media (max-width: 768px) {
-  .catalog-sort-label {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-label {
     font-size: 2.6vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-sort-label {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-label {
     font-size: 4vw;
   }
 }
-
-.catalog-sort-control {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control {
   flex: 1;
   min-width: 0;
 }
-.catalog-sort-control select,
-.catalog-sort-control .orderby {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control select,
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control .orderby {
   width: 100%;
   border: 0;
   background: transparent;
@@ -4760,30 +4408,28 @@
   color: #1E1E1E;
 }
 @media (max-width: 768px) {
-  .catalog-sort-control select,
-  .catalog-sort-control .orderby {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control select,
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control .orderby {
     font-size: 2.8vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-sort-control select,
-  .catalog-sort-control .orderby {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control select,
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-sort .catalog-sort-control .orderby {
     font-size: 4.2vw;
   }
 }
-
-.catalog-view {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view {
   display: inline-flex;
   align-items: center;
   gap: 0.7vw;
 }
 @media (max-width: 768px) {
-  .catalog-view {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view {
     gap: 2vw;
   }
 }
-
-.catalog-view-btn {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn {
   width: 2.2vw;
   height: 2.2vw;
   border-radius: 0.5vw;
@@ -4794,50 +4440,820 @@
   transition: all 0.2s ease;
 }
 @media (max-width: 1024px) {
-  .catalog-view-btn {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn {
     width: 4.8vw;
     height: 4.8vw;
     border-radius: 1.2vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-view-btn {
+  .catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn {
     width: 10vw;
     height: 10vw;
     border-radius: 2vw;
   }
 }
-.catalog-view-btn:hover {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
 }
-.catalog-view-btn.is-active {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn.is-active {
   background: #3F3111;
   border-color: #3F3111;
 }
-.catalog-view-btn.is-active::before {
+.catalog-page .catalog-body .catalog-main .catalog-toolbar .catalog-view .catalog-view-btn.is-active::before {
   filter: invert(1);
   opacity: 1;
 }
-
-.catalog-products {
-  width: 100%;
+.catalog-page .catalog-body .catalog-main .about-block {
+  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
+  padding: 4vw 2.5vw;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7vw;
+  border: 1px solid #727273;
+  border-radius: 0.6vw;
+  margin-top: 2vw;
 }
-.catalog-products .cards {
-  grid-template-columns: repeat(3, 1fr);
+.catalog-page .catalog-body .catalog-main .about-block ul li {
+  list-style: disc;
+  font-size: 0.9vw;
 }
-@media (max-width: 1024px) {
-  .catalog-products .cards {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .about-block ul li {
+    font-size: 2.8vw;
   }
 }
 @media (max-width: 500px) {
-  .catalog-products .cards {
-    grid-template-columns: 1fr;
+  .catalog-page .catalog-body .catalog-main .about-block ul li {
+    font-size: 4.2vw;
   }
 }
-.catalog-products .section-popular-doors {
+.catalog-page .catalog-body .catalog-main .about-block .about-title {
+  font-size: 2vw;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .about-block .about-title {
+    font-size: 4.5vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .about-block .about-title {
+    font-size: 6vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .about-block .about-desc {
+  font-size: 0.9vw;
+  color: #646464;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .about-block .about-desc {
+    font-size: 2.8vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .about-block .about-desc {
+    font-size: 4.2vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products {
+  width: 100%;
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors {
+  font-family: "Roboto", Arial, Helvetica, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  color: #000;
   padding: 0;
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5vw;
+}
+@media (max-width: 1024px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .cards {
+    grid-template-columns: 1fr;
+    gap: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card {
+  background: #ffffff;
+  border-radius: 1vw;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card {
+    border-radius: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card {
+    border-radius: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card-top {
+  position: relative;
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .badge {
+  position: absolute;
+  top: 0.9vw;
+  left: 0.9vw;
+  z-index: 2;
+  padding: 0.4vw 0.7vw;
+  border-radius: 0.6vw;
+  background: rgba(48, 37, 22, 0.88);
+  color: #fff;
+  font-size: 0.85vw;
+  line-height: 1;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .badge {
+    top: 2.2vw;
+    left: 2.2vw;
+    padding: 1.2vw 1.8vw;
+    border-radius: 1.8vw;
+    font-size: 2.5vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .badge {
+    top: 3vw;
+    left: 3vw;
+    padding: 1.6vw 2.4vw;
+    border-radius: 2.2vw;
+    font-size: 3.6vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card-body {
+  padding: 1vw 1vw 1.1vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card-body {
+    padding: 2.6vw 2.6vw 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .card-body {
+    padding: 4vw 4vw 4.5vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5vw;
+  margin-bottom: 0.7vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .rating-row {
+    gap: 1.6vw;
+    margin-bottom: 2.2vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .rating-row {
+    gap: 2vw;
+    margin-bottom: 3vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .stars {
+    gap: 0.6vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .stars img {
+  width: 0.95vw;
+  height: 0.95vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .stars img {
+    width: 2.8vw;
+    height: 2.8vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .stars img {
+    width: 4vw;
+    height: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .reviews {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.9vw;
+  opacity: 0.65;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .reviews {
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .reviews {
+    font-size: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .name {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 1vw;
+  line-height: 1.25;
+  margin: 0 0 1vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .name {
+    font-size: 2.8vw;
+    margin-bottom: 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .name {
+    font-size: 4.4vw;
+    margin-bottom: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8vw;
+  margin-bottom: 1vw;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .price-row {
+    gap: 2.2vw;
+    margin-bottom: 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .price-row {
+    gap: 3vw;
+    margin-bottom: 4vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .new-price {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  font-size: 1.35vw;
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .new-price {
+    font-size: 3.8vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .new-price {
+    font-size: 6vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .old-price {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  text-decoration: line-through;
+  opacity: 0.55;
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .old-price {
+    font-size: 2.8vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .old-price {
+    font-size: 4.2vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn {
+  width: 100%;
+  height: 3.2vw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7vw;
+  border: 0;
+  border-radius: 0.75vw;
+  background: #3F3111;
+  color: #fff;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+@media (max-width: 1024px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn {
+    height: 6vw;
+    font-size: 2.4vw;
+    border-radius: 1.8vw;
+    gap: 1.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn {
+    height: 12vw;
+    font-size: 4.2vw;
+    border-radius: 3vw;
+    gap: 2.2vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn img {
+  width: 1.1vw;
+  height: 1.1vw;
+}
+@media (max-width: 1024px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn img {
+    width: 3vw;
+    height: 3vw;
+  }
+}
+@media (max-width: 500px) {
+  .catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn img {
+    width: 4.5vw;
+    height: 4.5vw;
+  }
+}
+.catalog-page .catalog-body .catalog-main .catalog-products .section-popular-doors .add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.door-page-cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 4vw 2.5vw;
+  gap: 3vw;
+}
+@media (max-width: 1024px) {
+  .door-page-cards {
+    gap: 2.5vw;
+    padding: 5vw 3vw;
+  }
+}
+@media (max-width: 768px) {
+  .door-page-cards {
+    flex-direction: column;
+    gap: 4vw;
+    padding: 6vw 4vw;
+  }
+}
+@media (max-width: 480px) {
+  .door-page-cards {
+    gap: 5vw;
+    padding: 8vw 4vw;
+  }
+}
+.door-page-cards .door-page-card {
+  padding: 1.5vw;
+  border: 1px solid #727273;
+  border-radius: 0.6vw;
+  width: 100%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vw;
+}
+@media (max-width: 1024px) {
+  .door-page-cards .door-page-card {
+    padding: 2vw;
+    border-radius: 1vw;
+    gap: 1.3vw;
+  }
+}
+@media (max-width: 768px) {
+  .door-page-cards .door-page-card {
+    padding: 5vw;
+    border-radius: 2.5vw;
+    gap: 3vw;
+  }
+}
+@media (max-width: 480px) {
+  .door-page-cards .door-page-card {
+    padding: 6vw;
+    border-radius: 3vw;
+    gap: 3.5vw;
+  }
+}
+.door-page-cards .door-page-card .door-page-card-title {
+  font-size: 1vw;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+@media (max-width: 1024px) {
+  .door-page-cards .door-page-card .door-page-card-title {
+    font-size: 1.3vw;
+  }
+}
+@media (max-width: 768px) {
+  .door-page-cards .door-page-card .door-page-card-title {
+    font-size: 4.2vw;
+  }
+}
+@media (max-width: 480px) {
+  .door-page-cards .door-page-card .door-page-card-title {
+    font-size: 5vw;
+  }
+}
+.door-page-cards .door-page-card .door-page-card-subtitle {
+  font-size: 0.8vw;
+  text-align: center;
+  margin: 0;
+  color: rgba(0, 0, 0, 0.6);
+  line-height: 1.4;
+}
+@media (max-width: 1024px) {
+  .door-page-cards .door-page-card .door-page-card-subtitle {
+    font-size: 1.1vw;
+  }
+}
+@media (max-width: 768px) {
+  .door-page-cards .door-page-card .door-page-card-subtitle {
+    font-size: 3.5vw;
+  }
+}
+@media (max-width: 480px) {
+  .door-page-cards .door-page-card .door-page-card-subtitle {
+    font-size: 4vw;
+  }
+}
+.door-page-cards .door-page-card .door-page-card-img {
+  width: 4vw;
+  height: 4vw;
+  padding: 1vw;
+  border-radius: 9999px;
+  background-color: #D6D6D6;
+  object-fit: contain;
+}
+@media (max-width: 1024px) {
+  .door-page-cards .door-page-card .door-page-card-img {
+    width: 5vw;
+    height: 5vw;
+    padding: 1.2vw;
+  }
+}
+@media (max-width: 768px) {
+  .door-page-cards .door-page-card .door-page-card-img {
+    width: 14vw;
+    height: 14vw;
+    padding: 3.2vw;
+  }
+}
+@media (max-width: 480px) {
+  .door-page-cards .door-page-card .door-page-card-img {
+    width: 18vw;
+    height: 18vw;
+    padding: 4vw;
+  }
+}
+
+.blog-header {
+  width: 100%;
+  padding: 2vw 2.5vw;
+  background-color: white;
+  border-top: 1px solid #D6D6D6;
+  border-bottom: 1px solid #D6D6D6;
+}
+@media (max-width: 768px) {
+  .blog-header {
+    padding: 7vw 3vw 7vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-header {
+    padding: 10vw 4vw 10vw;
+  }
+}
+.blog-header .blog-title {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: 2.6vw;
+  color: #1E1E1E;
+  margin: 0 0 0.6vw;
+}
+@media (max-width: 768px) {
+  .blog-header .blog-title {
+    font-size: 5.6vw;
+    margin-bottom: 1.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-header .blog-title {
+    font-size: 8vw;
+    margin-bottom: 2vw;
+  }
+}
+.blog-header .blog-found {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  line-height: 1.3;
+  color: #646464;
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .blog-header .blog-found {
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-header .blog-found {
+    font-size: 4.2vw;
+  }
+}
+
+.blog-page {
+  width: 100%;
+  background: #FDF7EA;
+  box-sizing: border-box;
+  padding: 2.5vw 2.5vw 4vw;
+}
+@media (max-width: 768px) {
+  .blog-page {
+    padding: 5vw 3vw 7vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page {
+    padding: 7vw 4vw 10vw;
+  }
+}
+.blog-page .blog-pagination {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vw;
+  margin-top: 2vw;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-pagination {
+    gap: 2vw;
+    margin-top: 4vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-pagination {
+    gap: 3vw;
+    margin-top: 6vw;
+    flex-wrap: wrap;
+  }
+}
+.blog-page .blog-pagination .blog-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9vw 1.2vw;
+  border-radius: 0.7vw;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: transparent;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  color: #1E1E1E;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-pagination .blog-pagination__nav {
+    padding: 2vw 3vw;
+    border-radius: 1.8vw;
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-pagination .blog-pagination__nav {
+    padding: 3vw 4vw;
+    border-radius: 2.6vw;
+    font-size: 4vw;
+  }
+}
+.blog-page .blog-pagination .blog-pagination__nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+.blog-page .blog-pagination .blog-pagination__nav.blog-pagination__nav--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.blog-page .blog-pagination .blog-pagination__pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6vw;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-pagination .blog-pagination__pages {
+    gap: 1.2vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-pagination .blog-pagination__pages {
+    gap: 2vw;
+  }
+}
+.blog-page .blog-pagination .blog-pagination__pages .blog-pagination__page {
+  width: 2.4vw;
+  height: 2.4vw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7vw;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: transparent;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  color: #1E1E1E;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-pagination .blog-pagination__pages .blog-pagination__page {
+    width: 5.6vw;
+    height: 5.6vw;
+    border-radius: 1.4vw;
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-pagination .blog-pagination__pages .blog-pagination__page {
+    width: 10vw;
+    height: 10vw;
+    border-radius: 2.2vw;
+    font-size: 4vw;
+  }
+}
+.blog-page .blog-pagination .blog-pagination__pages .blog-pagination__page:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+.blog-page .blog-pagination .blog-pagination__pages .blog-pagination__page.is-active {
+  background: #3F3111;
+  border-color: #3F3111;
+  color: white;
+}
+.blog-page .blog-main {
+  width: 100%;
+  min-width: 0;
+}
+.blog-page .blog-main .blog-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.8vw;
+  padding: 1.1vw 1.2vw;
+  box-sizing: border-box;
+  margin-bottom: 1.5vw;
+}
+@media (max-width: 1024px) {
+  .blog-page .blog-main .blog-toolbar {
+    border-radius: 1.4vw;
+    padding: 1.8vw 2vw;
+    margin-bottom: 3vw;
+  }
+}
+@media (max-width: 768px) {
+  .blog-page .blog-main .blog-toolbar {
+    flex-wrap: wrap;
+    gap: 3vw;
+    border-radius: 2.2vw;
+    padding: 3vw;
+    margin-bottom: 4vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-main .blog-toolbar {
+    border-radius: 3vw;
+    padding: 4vw;
+    margin-bottom: 5vw;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-sort {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-main .blog-toolbar .blog-sort {
+    gap: 2vw;
+    width: 100%;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-label {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.9vw;
+  color: #646464;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-label {
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-label {
+    font-size: 4vw;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control {
+  flex: 1;
+  min-width: 0;
+}
+.blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control select,
+.blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control .orderby {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 0.95vw;
+  color: #1E1E1E;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control select,
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control .orderby {
+    font-size: 2.8vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control select,
+  .blog-page .blog-main .blog-toolbar .blog-sort .blog-sort-control .orderby {
+    font-size: 4.2vw;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vw;
+}
+@media (max-width: 768px) {
+  .blog-page .blog-main .blog-toolbar .blog-view {
+    gap: 2vw;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn {
+  width: 2.2vw;
+  height: 2.2vw;
+  border-radius: 0.5vw;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+@media (max-width: 1024px) {
+  .blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn {
+    width: 4.8vw;
+    height: 4.8vw;
+    border-radius: 1.2vw;
+  }
+}
+@media (max-width: 500px) {
+  .blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn {
+    width: 10vw;
+    height: 10vw;
+    border-radius: 2vw;
+  }
+}
+.blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+.blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn.is-active {
+  background: #3F3111;
+  border-color: #3F3111;
+}
+.blog-page .blog-main .blog-toolbar .blog-view .blog-view-btn.is-active::before {
+  filter: invert(1);
+  opacity: 1;
+}
+.blog-page .blog-main .blog-products {
+  width: 100%;
 }
 
 @font-face {
@@ -4932,4 +5348,4 @@ body.menu-open {
   background-color: #FDF7EA;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_header.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_variables.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/our_advantages.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/customer_reviews.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_main_banner.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_video_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_our_services.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_articles-block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_door_page.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_product_card.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_doorPage_video.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_contact_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_catalog_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAEA;EACE,aC6BiB;ED5BjB,OCGU;EDFV,YCJM;EDKN;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA,YCFW;EDGX;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE,OCvBF;;AD2BF;EACE;EACA;;AAIJ;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA,YCvDA;EDwDA,OCtEA;;ADwEA;EACE;;AAMR;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;;AAIJ;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,OCzHE;ED0HF;EACA;EACA;EACA;EACA;;AAEA;EACE,OCpHA;;ADuHF;EACE;;AAKN;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,OCvJE;EDwJF;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAKN;EACE;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YCpME;EDqMF,OCtME;EDuMF;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA,YCzNI;ED0NJ;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;;AAEA;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YCtPF;;AD2PJ;EACE;EACA;EACA;EACA;EACA,OChQE;EDiQF;EACA;EACA;;AAEA;EACE,OCzPA;;AD4PF;EACE;EACA;;AAKN;EACE;EACA;EACA;;AAGF;EACE,OC1QI;;AD6QN;AAAA;AAAA;AAAA;AAAA;EAKE;;AAGF;EAlSF;IAmSI;;EAEA;AAAA;AAAA;AAAA;AAAA;IAKE;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA,YCvSS;IDwST;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAIJ;IACE;IACA;IACA;IACA;IACA;IACA;IACA,YCvVE;IDwVF;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;IACA,OCnVA;IDoVA;IACA;IACA;IACA;;EAEA;IACE;;EAKN;IACE;IACA;;EAGF;IACE;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAEA;IACE;;EAGF;IACE;IACA;;EAIJ;IACI;;EAIN;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YCrZE;;EDuZF;IACE;IACA;IACA;IACA;IACA;IACA,OC5ZA;ID6ZA;IACA;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAKN;IACE;;;;AExbN;EACI,aD6Be;EC5Bf;EACA;EACA;EACA,ODDS;;ACGT;EACI;EACA;EACA,kBDXA;ECYA;EACA;;AACA;EANJ;IAOQ;IACA;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AACA;EAPJ;IAQQ;;;AAGJ;EACI;;AACA;EAFJ;IAGQ;;;AAKZ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;;;AAIR;EACI;EACA;EACA;;AACA;EAJJ;IAKQ;IACA;;;AAIR;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;IACA;;;AAIR;EACI;;AACA;EAFJ;IAGQ;;;AAKJ;EADJ;IAEQ;;;AAIR;EACI;EACA;EACA;EACA,aDpEK;;ACqEL;EALJ;IAMQ;IACA;IACA;;;AAIR;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AACA;EAPJ;IAQQ;IACA;IACA;;;AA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%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_header.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_variables.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_footer.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/our_advantages.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/popular_doors.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/customer_reviews.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_main_banner.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_video_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_our_services.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_articles-block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_door_page.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_product_card.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_doorPage_video.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_contact_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_catalog_block.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_doorPage_cards.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/_components/_blog.scss%22,%22file:///home/igor/Local%2520Sites/doors-local/app/public/wp-content/themes/door-theme/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22;AAEA;EACE,aC6BiB;ED5BjB,OCGU;EDFV,YCJM;EDKN;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA,YCFW;EDGX;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE,OCvBF;;AD2BF;EACE;EACA;;AAIJ;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA,YCvDA;EDwDA,OCtEA;;ADwEA;EACE;;AAMR;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAEA;EACE;EACA,OC3FD;;ADgGL;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,OC9HE;ED+HF;EACA;EACA;EACA;EACA;;AAEA;EACE,OCzHA;;AD4HF;EACE;;AAKN;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,OC5JE;ED6JF;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAKN;EACE;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YCzME;ED0MF,OC3ME;ED4MF;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAIJ;EACE;EACA;EACA;EACA;EACA,YC9NI;ED+NJ;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;;AAEA;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;EACA,YC3PF;;ADgQJ;EACE;EACA;EACA;EACA;EACA,OCrQE;EDsQF;EACA;EACA;;AAEA;EACE,OC9PA;;ADiQF;EACE;EACA;;AAKN;EACE;EACA;EACA;;AAGF;EACE,OC/QI;;ADkRN;AAAA;AAAA;AAAA;AAAA;EAKE;;AAGF;EAvSF;IAwSI;;EAEA;AAAA;AAAA;AAAA;AAAA;IAKE;;EAGF;IACE;;EAEA;IACE;;EAIJ;IACE;IACA;IACA;IACA;IACA,YChUE;IDiUF;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAIJ;IACE;IACA;IACA;IACA;IACA;IACA;IACA,YC/VE;IDgWF;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;IACA,OC3VA;ID4VA;IACA;IACA;IACA;;EAEA;IACE;;EAKN;IACE;IACA;;EAGF;IACE;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAEA;IACE;;EAGF;IACE;IACA;;EAIJ;IACI;;EAIN;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YC7ZE;;ED+ZF;IACE;IACA;IACA;IACA;IACA;IACA,OCpaA;IDqaA;IACA;;EAGF;IACE;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACE;IACA;;EAKN;IACE;;;;AEhcN;EACI,aD6Be;EC5Bf;EACA;EACA;EACA,ODDS;;ACGT;EACI;EACA;EACA,kBDXA;ECYA;EACA;;AACA;EANJ;IAOQ;IACA;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AACA;EAPJ;IAQQ;;;AAGJ;EACI;;AACA;EAFJ;IAGQ;;;AAKZ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;;;AAIR;EACI;EACA;EACA;;AACA;EAJJ;IAKQ;IACA;;;AAIR;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;IACA;;;AAIR;EACI;;AACA;EAFJ;IAGQ;;;AAKJ;EADJ;IAEQ;;;AAIR;EACI;EACA;EACA;EACA,aDpEK;;ACqEL;EALJ;IAMQ;IACA;IACA;;;AAIR;EACI;EACA;EACA;EACA;;AACA;EALJ;IAMQ;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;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CI;IACA;;EAEJ;IACI;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OT5IK;;AS+ID;EACI;;AAGI;EACI;EACA;EACA;EACA;EACA;;AAEA;EAPJ;IAQQ;IACA;;;AAGJ;EAZJ;IAaQ;IACA;;;AAIR;EACI;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAVJ;IAWQ;IACA;IACA;IACA;;;AAIR;EACI;EACA;EACA;;AAEA;EALJ;IAMQ;;;AAGJ;EACI;;AAGJ;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAZJ;IAaQ;IACA;IACA;IACA;IACA;IACA;IACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EAfJ;IAgBQ;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;;AAKZ;EACI;;AAEA;EAHJ;IAIQ;;;AAIR;EACI;;AAEA;EAHJ;IAIQ;;;AAKZ;EACI,YT5SA;ES6SA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OTvTK;ESwTL;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,YTrTH;ESsTG;;AAIR;EACI;;AAGJ;EACI;EACA;EACA,OT9UK;;;AUJb;EACE;;AAEA;EACE;EACA;EACA;EACA,aVuBe;EUtBf;;AAEA;EAPF;IAQI;IACA;IACA;;;AAGF;EAbF;IAcI;IACA;IACA;;;;AAKN;EACE;EACA;EACA;EACA;EACA;;AAEA;EAPF;IAQI;IACA;;;AAGF;EACE;EACA;EACA;;AAEA;EACE;EACA;;AAEA;EAAW;;AAEX;EACE;EACA;EACA;EACA;EACA;;AAEA;EAPF;IAQI;;;AAMR;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EAEA;EACA;EACA;EACA;;AAEA;EAtBF;IAuBI;IACA;IACA;IACA;;;AAGF;EACE;EACA;;AAGF;EAAS;;AACT;EAAS;;AAET;AAAA;EAEE;EACA;EACA;EACA;;AAEA;EAPF;AAAA;IAQI;IACA;;;AAMJ;EACE;EACA;;;AAKN;EACE;EACA;EACA;EACA;EACA;;AAEA;EAPF;IAQI;IACA;;;AAGF;EAZF;IAaI;IACA;;;AAGF;EACE;EACA,kBV5II;EU6IJ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAhBF;IAiBI;IACA;;;AAGF;EACE;EACA;;AAGF;EACE;EACA;;AAGF;AAAA;EAEE;EACA;EACA;EACA;;AAEA;EAPF;AAAA;IAQI;IACA;;;AAKN;EACE;EACA;;AAEA;EACE;;AAEA;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA,YVtNF;EUuNE;;AAEA;EAhBF;IAiBI;IACA;IACA;IACA;;;AAGF;EACE;EACA;EACA;EACA;;AAGF;EACE;;AAGF;EACE;;;AAQZ;EACE;EACA;EACA;;AAEA;EALF;IAMI;;;AAGF;EATF;IAUI;;;AAGF;EACE;EACA;EACA;;AAEA;EALF;IAMI;;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;;AAEA;EARF;IASI;IACA;;;AAGF;EACE;EACA;;AAKN;EACE;EACA;EACA;EACA;EACA;EACA;;AAEA;EARF;IASI;;;AAIJ;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAGF;EACE;EACA;;AAEA;EAJF;IAKI;;;AAGF;EACE;EACA;;AAEA;EAJF;IAKI;IACA;;;AAKN;EACE;EACA;EACA;;AAEA;EALF;IAMI;;;AAIJ;EACE;EACA;EACA;EACA;EACA;;AAEA;EAPF;IAQI;IACA;;;AAGF;EACE;;AAKN;EACE;EACA;EACA;;AAEA;EALF;IAMI;;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAIJ;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAKN;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;AAIJ;EACE,YVjZI;EUkZJ;EACA;EACA;EACA;;AAEA;EAPF;IAQI;IACA;;;AAGF;EACE;EACA;;AAEA;EAJF;IAKI;IACA;;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAVF;IAWI;IACA;IACA;;;AAGF;EACE;EACA;;AAEA;EAAU;;AAGZ;EACE,YV5aK;EU6aL;EACA;;AAEA;EALF;IAMI;;;AAGF;EAAU;;AAKhB;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;IACA;;;AAGF;AAAA;EAEE;EACA;EACA;EACA,YV1cO;EU2cP;EACA;EACA;EACA;EACA;EACA;;AAEA;EAbF;AAAA;IAcI;IACA;IACA;;;AAGF;AAAA;EAAU;;AAGZ;EACE;EACA;EACA;;AAEA;EALF;IAMI;;;AAIJ;EACE;;AAMJ;EACE;EACA;EACA;;AAEA;EALF;IAMI;IACA;;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;;AAEA;EARF;IASI;IACA;;;AAGF;EACE;EACA;;AAKF;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAIJ;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;AAQZ;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;AAGF;EAXF;IAYI;;;AAGF;EACE;EACA;EACA;EACA;EACA;;AAEA;EAPF;IAQI;IACA;;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAIJ;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;IACA;;;;AAOV;AAAA;AAAA;AAGA;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EANF;IAOI;;;AAGF;EAVF;IAWI;IACA;;;AAIJ;EACE;EACA;EACA;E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%22,%22file%22:%22main.css%22%7D */

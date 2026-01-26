@@ -5,14 +5,14 @@
     background: var.$light-yellow;
     display: flex;
     flex-direction: column;
-    gap: clamp(24px, 3vw, 40px);
+    gap: clamp(14px, 2vw, 24px);
 
     &__tabs {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: clamp(10px, 1.2vw, 12px);
         align-items: center;
-        border-bottom: 10px solid var.$yellow;
+        border-bottom: 2px solid var.$max-light-grey;
 
         @media (max-width: 768px) {
             display: flex;
@@ -33,8 +33,7 @@
         color: var.$grey;
         text-align: center;
         padding: clamp(10px, 1.2vw, 12px);
-        border-radius: clamp(8px, 1vw, 10px);
-        background: var.$header-yellow;
+        border-radius: clamp(4px, 1vw, 6px);
         border: none;
         cursor: pointer;
         transition: all 0.3s ease;
@@ -58,12 +57,17 @@
         color: var.$brown;
         font-weight: 700;
         background: var.$white;
+        border: 1px solid var.$grey;
+        border-bottom: 4px solid;
     }
 
     &__tabs-content {
         position: relative;
         min-height: 200px;
-        padding: 1.2vw;
+        padding: 2vw;
+        background-color: var.$white;
+        border-radius: 0.7vw;
+        border: 1px solid var.$light-grey;
     }
 
     &__tab-panel {

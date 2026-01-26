@@ -9,6 +9,10 @@
 
 <header class="section_header">
     <div class="mobile-header">
+        <div class="logo">
+            DoorShop
+            <p>Входные двери премиум качества</p>
+        </div>
         <input type="checkbox" id="burger-toggle" class="mobile-header__checkbox">
         
         <label class="mobile-header__burger" for="burger-toggle">
@@ -81,7 +85,8 @@
     <div class="header__bottom">
         <div class="header-bottom-inner">
             <div class="logo">
-                Логотип
+                DoorShop
+                <p>Входные двери премиум качества</p>
             </div>
             <div class="header-bottom-wrapper">
                 <nav class="header-main-nav">

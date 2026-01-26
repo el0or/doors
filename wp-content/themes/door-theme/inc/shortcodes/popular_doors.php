@@ -54,9 +54,13 @@ add_shortcode('popular_badge', function($atts, $content = null) {
 });
 
 add_shortcode('popular_img', function($atts, $content = null) {
+    $atts = shortcode_atts([
+        'link' => '/card-door/'
+    ], $atts
+    );
     $src = trim((string)$content);
     if (!$src) return '';
-    return '<img class="card-img" src="'. esc_url($src) .'" alt="">';
+    return '<a href="'. esc_url($atts['link']) .'"><img class="card-img" src="'. esc_url($src) .'" alt=""></a>';
 });
 
 add_shortcode('popular_card_body', function($atts, $content = null) {
