@@ -36,7 +36,7 @@
 }
 
 .services-cards {
-    overflow: visible;
+    overflow: hidden;
     
     @media (max-width: 768px) {
         overflow: hidden;
@@ -47,10 +47,6 @@
         grid-template-columns: repeat(auto-fit, minmax(28vw, 1fr));
         gap: 2vw;
         padding: 0.35vw 0;
-        
-        @media (max-width: 968px) {
-            grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
-        }
         
         @media (max-width: 768px) {
             display: flex;
@@ -78,7 +74,6 @@
     
     @media (max-width: 768px) {
         height: auto;
-        min-height: 60vh;
         padding: 4vw;
         border-radius: 2vw;
     }

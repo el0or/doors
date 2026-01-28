@@ -102,8 +102,8 @@ $contacts = my_get_contacts();
       <p>ИНН: 1234567890 | ОГРН: 1234567890123</p>
     </div>
     <div class="bottom-footer-right">
-      <a href="">Политика конфиденциальности</a>
-      <a href="">Пользовательское соглашение</a>
+      <a href="<?php echo esc_url( home_url('/privacy-policy/') ); ?>">Политика конфиденциальности</a>
+      <a href="<?php echo esc_url( home_url('/user-agreement/') ); ?>">Пользовательское соглашение</a>
     </div>
   </div>
 
