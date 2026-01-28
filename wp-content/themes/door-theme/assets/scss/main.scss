@@ -17,6 +17,7 @@
 @use '_components/catalog_block';
 @use '_components/doorPage_cards';
 @use '_components/blog';
+@use '_components/page_404';
 
 // 1. Inter (Variable Font)
 @font-face {
@@ -120,4 +121,48 @@ body.menu-open {
 
 .site-main {
     background-color: var.$light-yellow;
+
+    .container-politic {
+        margin: 0 auto;
+        width: 100%;
+        padding: 4vw 2.5vw;
+        box-sizing: border-box;
+
+        h2 {
+            text-align: center;
+        }
+    }
+}
+
+.container-politic h1,
+.container-politic h2,
+.container-politic h3,
+.container-politic h4,
+.container-politic h5,
+.container-politic h6,
+.container-politic p,
+.container-politic a,
+.container-politic ul,
+.container-politic ol,
+.container-politic li,
+.container-politic dl,
+.container-politic dt,
+.container-politic dd,
+.container-politic summary,
+.container-politic button,
+.container-politic input,
+.container-politic textarea,
+.container-politic select,
+.container-politic option,
+.container-politic span,
+.container-politic strong,
+.container-politic em,
+.container-politic mark,
+.container-politic code,
+.container-politic kbd,
+.container-politic samp,
+.container-politic var,
+.container-politic sub,
+.container-politic sup {
+    all: revert;
 }

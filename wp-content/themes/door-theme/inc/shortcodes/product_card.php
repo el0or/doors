@@ -9,7 +9,6 @@ add_shortcode('product_gallery', function($atts, $content = null) {
     return '<div class="product-gallery-container">'. br_clean($content) .'</div>';
 });
 
-/* LEFT: gallery */
 add_shortcode('main_image_wrapper', function($atts, $content = null) {
     return '<div class="main-image-wrapper">'. br_clean($content) .'</div>';
 });
@@ -112,9 +111,6 @@ add_shortcode('thumbnail_navigation', function($atts, $content = null) {
     ';
 });
 
-/* =========================
-   RIGHT: INFO (НОВОЕ)
-========================= */
 add_shortcode('product_info', function($atts, $content = null) {
     return '<div class="product-info">'. br_clean($content) .'</div>';
 });
@@ -125,7 +121,6 @@ add_shortcode('info_badges', function($atts, $content = null) {
 });
 
 add_shortcode('info_badge', function($atts, $content = null) {
-    // если надо “зелёный” бейдж — просто оберни содержимое в [info_badge_green]...[/info_badge_green]
     return '<span class="badge">'. esc_html($content) .'</span>';
 });
 
@@ -230,8 +225,7 @@ add_shortcode('info_list_item', function($atts, $content = null) {
 });
 
 add_shortcode('info_list_icon', function($atts, $content = null) {
-    // иконку кладёшь как текст/эмодзи/inline svg в контент
-    return '<div class="info-list__icon">'. br_clean($content) .'</div>';
+    return '<div class="info-list__icon"><img src="'. esc_url($content) .'"></div>';
 });
 
 add_shortcode('info_list_text', function($atts, $content = null) {

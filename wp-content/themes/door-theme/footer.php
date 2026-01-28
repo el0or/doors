@@ -1,3 +1,7 @@
+<?php
+$contacts = my_get_contacts();
+?>
+
 <footer class="section-footer">
   <div class="top-footer">
     <div class="container left">

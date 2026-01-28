@@ -84,10 +84,10 @@
 
     <div class="header__bottom">
         <div class="header-bottom-inner">
-            <div class="logo">
+            <a class="logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
                 DoorShop
                 <p>Входные двери премиум качества</p>
-            </div>
+            </a>
             <div class="header-bottom-wrapper">
                 <nav class="header-main-nav">
                     <?php

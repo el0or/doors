@@ -57,3 +57,11 @@ add_shortcode('blog_view_btn_list', function($atts, $content = null) {
 add_shortcode('blog_products', function($atts, $content = null) {
     return '<div class="blog-products">'. br_clean($content) .'</div>';
 });
+
+add_shortcode('articles_blog_container', function($atts, $content = null) {
+    return '
+        <div class="articles-card-blog-container">
+            ' . br_clean($content) . '
+        </div>         
+    ';
+});
