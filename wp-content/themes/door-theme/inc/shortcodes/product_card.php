@@ -184,7 +184,6 @@ add_shortcode('info_buttons', function($atts, $content = null) {
 });
 
 add_shortcode('info_button_primary', function($atts, $content = null) {
-    // кнопка без атрибутов, текст из контента
     return '<button class="info-button info-button--primary" type="button">'. esc_html($content) .'</button>';
 });
 

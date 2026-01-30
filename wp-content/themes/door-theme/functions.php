@@ -266,6 +266,15 @@ function my_contacts_page_html() {
                                class="regular-text">
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row"><label for="my_worktime">Время работы</label></th>
+                    <td>
+                        <input type="url" id="my_worktime"
+                               name="my_contacts[worktime]"
+                               value="<?php echo esc_attr( $options['worktime'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
             </table>
 
             <?php submit_button(); ?>
@@ -342,6 +351,7 @@ function my_get_contacts() {
         'vk'           => $contacts['vk']       ?? '#',
         'telegram'     => $contacts['telegram'] ?? '#',
         'map'          => $contacts['map']      ?? '#',
+        'worktime'     => $contacts['worktime'] ?? '#',
     ];
 
 
