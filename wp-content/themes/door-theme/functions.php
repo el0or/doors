@@ -269,7 +269,7 @@ function my_contacts_page_html() {
                 <tr>
                     <th scope="row"><label for="my_worktime">Время работы</label></th>
                     <td>
-                        <input type="url" id="my_worktime"
+                        <input type="text" id="my_worktime"
                                name="my_contacts[worktime]"
                                value="<?php echo esc_attr( $options['worktime'] ?? '' ); ?>"
                                class="regular-text">
