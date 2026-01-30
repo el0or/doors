@@ -301,6 +301,10 @@ function my_contacts_sanitize( $input ) {
         $output['address'] = sanitize_text_field( $input['address'] );
     }
 
+    if ( isset( $input['worktime'] ) ) {
+        $output['worktime'] = sanitize_text_field( $input['worktime'] );
+    }
+
     // соцсети (URL)
     foreach ( [ 'vk', 'telegram'] as $key ) {
         if ( isset( $input[ $key ] ) ) {
