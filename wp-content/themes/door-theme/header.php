@@ -1,3 +1,6 @@
+<?php
+$contacts = my_get_contacts();
+?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -9,10 +12,10 @@
 
 <header class="section_header">
     <div class="mobile-header">
-        <div class="logo">
+        <a class="logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
             DoorShop
             <p>Входные двери премиум качества</p>
-        </div>
+        </a>
         <input type="checkbox" id="burger-toggle" class="mobile-header__checkbox">
         
         <label class="mobile-header__burger" for="burger-toggle">
@@ -48,7 +51,7 @@
             
             <div class="mobile-contacts">
                 <a href="tel:8000000000" class="mobile-telephone">8 (000) 000-00-00</a>
-                <a href="#" class="mobile-callback">Заказать звонок</a>
+                <a href="#" class="mobile-callback" id="wow-modal-id-1">Заказать звонок</a>
             </div>
             
             <form class="mobile-search-wrapper mobile-dropdown__item">
@@ -78,7 +81,7 @@
             <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
                 8 (000) 000-00-00
             </a>
-            <button class="header-top-right__callback-btn">Заказать звонок</button>
+            <button class="header-top-right__callback-btn" id="wow-modal-id-1">Заказать звонок</button>
         </div>
     </div>
 

@@ -19,6 +19,7 @@ require_once get_template_directory() . '/inc/shortcodes/doorPage_cards.php';
 require_once get_template_directory() . '/inc/shortcodes/blog.php';
 require_once get_template_directory() . '/inc/shortcodes/article_page.php';
 require_once get_template_directory() . '/inc/shortcodes/delivery.php';
+require_once get_template_directory() . '/inc/shortcodes/modal_window.php';
 
 /**
  * Пример: [door_info text="Привет"]
