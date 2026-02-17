@@ -1,0 +1,25 @@
+name: FTP Deploy Theme
+
+on:
+    push:
+        branches:
+            - ftp-deploy
+
+jobs:
+    ftp-deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v3
+
+            - name: FTP Deploy
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+              with:
+                  server: ${{ secrets.FTP_HOST }}
+                  username: ${{ secrets.FTP_USER }}
+                  password: ${{ secrets.FTP_PASSWORD }}
+                  local-dir: 'wp-content/themes/door-theme/'
+                  server-dir: 'wp-content/themes/door-theme/'
+                  protocol: 'ftp'
+                  dry-run: false
