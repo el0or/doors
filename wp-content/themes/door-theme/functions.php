@@ -351,7 +351,7 @@ if ( ! function_exists( 'my_tel_href' ) ) {
 };
 
 function my_get_contacts() {
-    static $cache = null; // чтобы не дергать базу много раз за запрос
+    static $cache = null;
 
     if ( $cache !== null ) {
         return $cache;
