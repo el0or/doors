@@ -1,3 +1,6 @@
+<?php
+$contacts = my_get_contacts();
+?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -9,6 +12,10 @@
 
 <header class="section_header">
     <div class="mobile-header">
+        <a class="logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
+            DoorShop
+            <p>Входные двери премиум качества</p>
+        </a>
         <input type="checkbox" id="burger-toggle" class="mobile-header__checkbox">
         
         <label class="mobile-header__burger" for="burger-toggle">
@@ -28,9 +35,9 @@
             ?>
             
             <div class="header-icons__mobile mobile-dropdown__item">
-                <button class="header-icon" data-title="Сравнение">
+                <!-- <button class="header-icon" data-title="Сравнение">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
-                </button>
+                </button> -->
                 <button class="header-icon" data-title="Избранное">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                 </button>
@@ -43,8 +50,10 @@
             </div>
             
             <div class="mobile-contacts">
-                <a href="tel:8000000000" class="mobile-telephone">8 (000) 000-00-00</a>
-                <a href="#" class="mobile-callback">Заказать звонок</a>
+                <a class="mobile-telephone" href="<?php echo esc_url( 'tel:' . $contacts['phone1_href'] ); ?>">
+                    <?php echo esc_html( $contacts['phone1'] ); ?>
+                </a>
+                <a href="#" class="mobile-callback" id="wow-modal-id-1">Заказать звонок</a>
             </div>
             
             <form class="mobile-search-wrapper mobile-dropdown__item">
@@ -71,18 +80,19 @@
         </nav>
 
         <div class="header-top-right">
-            <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
-                8 (000) 000-00-00
-            </a>
-            <button class="header-top-right__callback-btn">Заказать звонок</button>
+            <a href="<?php echo esc_url( 'tel:' . $contacts['phone1_href'] ); ?>">
+                <?php echo esc_html( $contacts['phone1'] ); ?>
+              </a>
+            <button class="header-top-right__callback-btn" id="wow-modal-id-1">Заказать звонок</button>
         </div>
     </div>
 
     <div class="header__bottom">
         <div class="header-bottom-inner">
-            <div class="logo">
-                Логотип
-            </div>
+            <a class="logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
+                DoorShop
+                <p>Входные двери премиум качества</p>
+            </a>
             <div class="header-bottom-wrapper">
                 <nav class="header-main-nav">
                     <?php
@@ -105,9 +115,9 @@
                 </form>
 
                 <div class="header-icons">
-                    <button class="header-icon" data-title="Сравнение">
+                    <!-- <button class="header-icon" data-title="Сравнение">
                         <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Comparison.svg" alt="Сравнение" />
-                    </button>
+                    </button> -->
                     <button class="header-icon" data-title="Избранное">
                         <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/header/Favourites.svg" alt="Избранное" />
                     </button>

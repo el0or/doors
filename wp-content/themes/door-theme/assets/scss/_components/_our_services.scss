@@ -1,8 +1,7 @@
 @use 'variables' as var;
 
 .services-section {
-    padding: 8vw 2vw;
-    background-color: var.$white;
+    padding: 4vw 2.5vw;
     
     @media (max-width: 768px) {
         padding: 10vw 3vw;
@@ -18,7 +17,7 @@
     }
     
     &__title {
-        font-size: 6.7vw;
+        font-size: 3vw;
         font-weight: 700;
         color: var.$black-text;
         margin: 0 0 4vw 0;
@@ -37,7 +36,7 @@
 }
 
 .services-cards {
-    overflow: visible;
+    overflow: hidden;
     
     @media (max-width: 768px) {
         overflow: hidden;
@@ -48,10 +47,6 @@
         grid-template-columns: repeat(auto-fit, minmax(28vw, 1fr));
         gap: 2vw;
         padding: 0.35vw 0;
-        
-        @media (max-width: 968px) {
-            grid-template-columns: repeat(auto-fit, minmax(40vw, 1fr));
-        }
         
         @media (max-width: 768px) {
             display: flex;
@@ -75,10 +70,10 @@
     transition: all 0.3s ease;
     height: auto;
     box-sizing: border-box;
+    margin: 0 auto 3vw;
     
     @media (max-width: 768px) {
         height: auto;
-        min-height: 60vh;
         padding: 4vw;
         border-radius: 2vw;
     }
@@ -103,6 +98,7 @@
         justify-content: center;
         margin-bottom: 2vw;
         flex-shrink: 0;
+        margin: 0 auto 3vw;
         
         @media (max-width: 768px) {
             width: 10vw;
@@ -223,7 +219,6 @@
         font-weight: 600;
         text-align: center;
         text-decoration: none;
-        text-transform: uppercase;
         letter-spacing: 0.08vw;
         transition: all 0.3s ease;
         cursor: pointer;

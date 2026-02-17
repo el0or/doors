@@ -4,7 +4,7 @@
   font-family: var.$font-nunito-sans;
   color: var.$dark-text;
   background: var.$white;
-  height: 8vw;
+  height: 9vw;
   display: flex;
   flex-direction: column;
 
@@ -42,6 +42,7 @@
 
       .menu-item {
         list-style: none;
+        font-size: 1vw;
       }
     }
 
@@ -80,7 +81,6 @@
   .header__bottom {
     position: relative;
     width: 100%;
-    border-top: 0.1vw solid rgba(var.$black, 0.1);
   }
 
   .header-bottom-inner {
@@ -94,7 +94,13 @@
     margin: 0 auto;
 
     .logo {
-      font-size: 2vw;
+      font-size: 1.6vw;
+      font-weight: 600;
+
+      p {
+        font-size: 1vw;
+        color: var.$grey;
+      }
     }
   }
 
@@ -142,7 +148,7 @@
     align-items: center;
     padding: 0.3vw 0.6vw 0.3vw 0.6vw;
     border: 0.1vw solid var.$brown;
-    border-radius: 2vw;
+    border-radius: 0.5vw;
     height: 2vw;
     margin: auto;
 
@@ -301,16 +307,19 @@
     }
 
     .logo {
-      display: none;
+      font-size: 6vw;
+      
+      p {
+        font-size: 4vw;
+      }
     }
 
     .mobile-header {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      height: 12vw;
-      padding: 0 4vw;
-      background: var.$light-yellow;
+      justify-content: space-between;
+      padding: 4vw;
+      background: var.$white;
       position: relative;
       z-index: 1000;
     }
@@ -337,10 +346,10 @@
     .mobile-dropdown {
       display: none;
       position: fixed;
-      top: 12vw;
+      top: 0;
       right: 0;
       width: 85vw;
-      height: calc(100vh - 12vw);
+      height: 100vh;
       background: var.$white;
       flex-direction: column;
       padding: 6vw 4vw;
@@ -400,7 +409,7 @@
       height: 12vw;
       padding: 0 12vw 0 4vw; 
       border: 0.6vw solid var.$brown; 
-      border-radius: 6vw; 
+      border-radius: 2vw; 
       position: relative;
       margin: 4vw 0;
       background: var.$white;

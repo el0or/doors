@@ -11,6 +11,15 @@ require_once get_template_directory() . '/inc/shortcodes/customer_reviews.php';
 require_once get_template_directory() . '/inc/shortcodes/product_card.php';
 require_once get_template_directory() . '/inc/shortcodes/door_tabs.php';
 require_once get_template_directory() . '/inc/shortcodes/doorPage_video.php';
+require_once get_template_directory() . '/inc/shortcodes/contact_block.php';
+require_once get_template_directory() . '/inc/shortcodes/catalog_block.php';
+require_once get_template_directory() . '/inc/shortcodes/pagination.php';
+require_once get_template_directory() . '/inc/shortcodes/about_doors.php';
+require_once get_template_directory() . '/inc/shortcodes/doorPage_cards.php';
+require_once get_template_directory() . '/inc/shortcodes/blog.php';
+require_once get_template_directory() . '/inc/shortcodes/article_page.php';
+require_once get_template_directory() . '/inc/shortcodes/delivery.php';
+require_once get_template_directory() . '/inc/shortcodes/modal_window.php';
 
 /**
  * Пример: [door_info text="Привет"]

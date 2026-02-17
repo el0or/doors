@@ -1,0 +1,217 @@
+@use 'variables' as var;
+
+.q-cta {
+  width: 100%;
+  padding: 2.5vw 2.5vw;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 5vw 2vw;
+  }
+
+  @media (max-width: 500px) {
+    padding: 8vw 3vw;
+  }
+
+  .q-cta__card {
+    width: 100%;
+    padding: 3.2vw 2.5vw;
+    border-radius: 0.8vw;
+    box-sizing: border-box;
+
+    text-align: center;
+    color: var.$white;
+
+    // background: linear-gradient(90deg, var.$light-brown 0%, var.$brown 100%);
+    background: linear-gradient(135deg, #3F3111 0%, rgba(63, 49, 17, 0.8) 100%);
+    border: 0.08vw solid rgba(var.$white, 0.10);
+    box-shadow: 0 0.4vw 1.6vw rgba(var.$black, 0.18);
+
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 30% 20%,
+        rgba(var.$white, 0.10) 0%,
+        rgba(var.$white, 0.00) 60%
+      );
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      padding: 7vw 4vw;
+      border-radius: 2vw;
+    }
+
+    @media (max-width: 500px) {
+      padding: 9vw 5vw;
+      border-radius: 3vw;
+    }
+  }
+
+  .q-cta__title {
+    font-family: var.$font-noto-sans;
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: 1.6vw;
+    margin: 0 0 1vw 0;
+
+    @media (max-width: 1024px) {
+      font-size: 2.2vw;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 5vw;
+      margin-bottom: 2vw;
+    }
+
+    @media (max-width: 500px) {
+      font-size: 7vw;
+      margin-bottom: 3vw;
+    }
+  }
+
+  .q-cta__subtitle {
+    font-family: var.$font-noto-sans;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 0.9vw;
+    margin: 0 auto;
+    max-width: 60vw;
+    opacity: 0.75;
+
+    @media (max-width: 1024px) {
+      font-size: 1.2vw;
+      max-width: 75vw;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 2.6vw;
+      max-width: 92vw;
+    }
+
+    @media (max-width: 500px) {
+      font-size: 3.8vw;
+      max-width: 92vw;
+    }
+  }
+
+  .q-cta__actions {
+    margin-top: 1.8vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5vw;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+      margin-top: 4vw;
+      gap: 3vw;
+    }
+
+    @media (max-width: 500px) {
+      margin-top: 6vw;
+      flex-direction: column;
+      gap: 4vw;
+    }
+  }
+
+  .q-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8vw;
+
+    padding: 0.9vw 1.6vw;
+    border-radius: 0.6vw;
+    border: none;
+
+    background: var.$white;
+    color: var.$dark-text;
+
+    font-family: var.$font-noto-sans;
+    font-weight: 500;
+    font-size: 0.85vw;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+
+    box-shadow: 0 0.25vw 0.9vw rgba(var.$black, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+
+    @media (max-width: 768px) {
+      padding: 2.8vw 4.2vw;
+      border-radius: 1.5vw;
+      font-size: 2.5vw;
+      gap: 1.8vw;
+    }
+
+    @media (max-width: 500px) {
+      width: 100%;
+      max-width: 80vw;
+      padding: 3.4vw 6vw;
+      border-radius: 2vw;
+      font-size: 3.8vw;
+      gap: 2.5vw;
+    }
+
+    &:hover {
+      transform: translateY(-0.12vw);
+      box-shadow: 0 0.45vw 1.4vw rgba(var.$black, 0.22);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 0.25vw 0.9vw rgba(var.$black, 0.18);
+    }
+
+    .q-cta__btn-ico {
+      width: 1vw;
+      height: 1vw;
+      flex: 0 0 auto;
+
+      @media (max-width: 768px) {
+        width: 3vw;
+        height: 3vw;
+      }
+
+      @media (max-width: 500px) {
+        width: 4.8vw;
+        height: 4.8vw;
+      }
+    }
+
+    .q-cta__btn-text {
+      white-space: nowrap;
+    }
+  }
+
+  .q-cta__phone {
+    font-family: var.$font-noto-sans;
+    font-weight: 500;
+    font-size: 0.95vw;
+    line-height: 1;
+    color: rgba(var.$white, 0.92);
+    text-decoration: none;
+    white-space: nowrap;
+
+    @media (max-width: 768px) {
+      font-size: 2.8vw;
+    }
+
+    @media (max-width: 500px) {
+      font-size: 4.2vw;
+    }
+
+    &:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+      text-underline-offset: 0.35vw;
+    }
+  }
+}
