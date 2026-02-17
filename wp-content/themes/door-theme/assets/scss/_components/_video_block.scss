@@ -2,8 +2,8 @@
 
 .company-video-block {
     position: relative;
-    padding: 8vw 2vw;
-    background-color: var.$light-yellow;
+    padding: 4vw 2.5vw;
+    background-color: var.$white;
     
     @media (max-width: 500px) {
         padding: 12vw 4vw;
@@ -37,7 +37,7 @@
     }
     
     &__title {
-        font-size: 5vw;
+        font-size: 3vw;
         font-weight: 700;
         color: var.$light-brown;
         margin: 0;
@@ -84,15 +84,12 @@
     }
     
     &__button {
-        display: inline-block;
-        padding: 1.2vw 3vw;
-        background-color: transparent;
-        color: #000;
-        border: 2px solid #000;
+        padding: 1.2vw 2vw;
+        background-color: var.$brown;
+        color: var.$white;
         font-size: 1.1vw;
         font-weight: 600;
         text-decoration: none;
-        text-transform: uppercase;
         letter-spacing: 0.1vw;
         transition: all 0.3s ease;
         cursor: pointer;
@@ -100,6 +97,8 @@
         white-space: nowrap;
         text-align: center;
         width: 14vw;
+        border-radius: 1vw;
+        border: 2px solid var.$brown;
         
         @media (max-width: 500px) {
             padding: 3vw 6vw;
@@ -109,8 +108,9 @@
         }
         
         &:hover {
-            background-color: var.$brown;
-            color: var.$white;
+            background-color: transparent;
+            color: var.$brown;
+            border: 2px solid var.$brown;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }

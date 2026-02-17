@@ -1,5 +1,5 @@
 
-@use 'variables';
+@use 'variables' as var;
 @use 'mixins';
 @use '_components/header';
 @use '_components/footer';
@@ -13,6 +13,13 @@
 @use '_components/door_page';
 @use '_components/product_card';
 @use '_components/doorPage_video';
+@use '_components/contact_block';
+@use '_components/catalog_block';
+@use '_components/doorPage_cards';
+@use '_components/blog';
+@use '_components/page_404';
+@use '_components/article_page';
+@use '_components/delivery';
 
 // 1. Inter (Variable Font)
 @font-face {
@@ -112,4 +119,237 @@ body.menu-open {
   overflow: hidden;
   height: 100%;
   position: fixed;
+}
+
+.site-main {
+    background-color: var.$light-yellow;
+
+    .container-politic {
+        margin: 0 auto;
+        width: 100%;
+        padding: 4vw 2.5vw;
+        box-sizing: border-box;
+
+        h2 {
+            text-align: center;
+        }
+    }
+}
+
+.container-politic h1,
+.container-politic h2,
+.container-politic h3,
+.container-politic h4,
+.container-politic h5,
+.container-politic h6,
+.container-politic p,
+.container-politic a,
+.container-politic ul,
+.container-politic ol,
+.container-politic li,
+.container-politic dl,
+.container-politic dt,
+.container-politic dd,
+.container-politic summary,
+.container-politic button,
+.container-politic input,
+.container-politic textarea,
+.container-politic select,
+.container-politic option,
+.container-politic span,
+.container-politic strong,
+.container-politic em,
+.container-politic mark,
+.container-politic code,
+.container-politic kbd,
+.container-politic samp,
+.container-politic var,
+.container-politic sub,
+.container-politic sup {
+    all: revert;
+}
+
+
+.modal-window__content-main {
+  .door-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 1.04vw;
+
+    .door-modal {
+      width: 57.29vw;
+      background: var.$light-yellow;
+      border-radius: 0.94vw;
+      position: relative;
+      overflow: hidden;
+      max-height: 90vh;
+      margin: 6vw auto 0;
+
+      &__close {
+        position: absolute;
+        top: 0.94vw;
+        right: 0.94vw;
+        width: 2.29vw;
+        height: 2.29vw;
+        border: 0;
+        background: transparent;
+        font-size: 1.46vw;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      &__inner {
+        display: grid;
+        grid-template-columns: 21.88vw 1fr;
+        min-height: 27.08vw;
+      }
+
+      &__media {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 1.56vw 0.52vw 0;
+      }
+
+      &__img {
+        width: 18vw;
+        height: 22vw;
+        object-fit: contain;
+        display: block;
+      }
+
+      &__content {
+        padding: 3.65vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.94vw;
+      }
+
+      &__title {
+        font-size: 2.40vw;
+        font-weight: 700;
+        line-height: 1.12;
+        color: #111;
+      }
+
+      &__text {
+        font-size: 1.04vw;
+        line-height: 1.5;
+        color: #111;
+        max-width: 29.17vw;
+      }
+
+      &__cf7 {
+        p {
+          display: flex;
+          flex-direction: column;
+          gap: 0.83vw;
+          margin-top: 0.52vw;
+        }
+      }
+
+      &__input {
+        width: 100%;
+        height: 3.02vw;
+        border-radius: 0.52vw;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        background: #fff;
+        padding: 0 0.94vw;
+        font-size: 0.94vw;
+        outline: none;
+      }
+
+      &__submit {
+        width: 100%;
+        height: 3.33vw;
+        border-radius: 0.63vw;
+        border: 0;
+        background: #3a2e12;
+        color: #fff;
+        font-size: 0.94vw;
+        cursor: pointer;
+
+        &:hover {
+          filter: brightness(1.05);
+        }
+      }
+
+      &__terms {
+        margin: 0;
+        font-size: 0.68vw;
+        color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  }
+
+    @media (max-width: 900px) {
+        .door-modal-overlay {
+            .door-modal {
+                width: 100%;
+                margin-top: 46vw;
+
+                &__inner {
+                    grid-template-columns: 1fr;
+                    min-height: unset;
+                }
+
+                &__content {
+                    padding: 6.5vw; 
+                    gap: 4vw;
+                }
+
+                &__title {
+                    font-size: 7.5vw;
+                }
+
+                &__text {
+                    font-size: 4.2vw; 
+                    max-width: 100%;
+                }
+
+                &__input {
+                    height: 13vw;
+                    font-size: 4.2vw;
+                    border-radius: 2vw;
+                }
+
+                &__submit {
+                    height: 14vw;
+                    font-size: 4.2vw;
+                    border-radius: 2.4vw;
+                }
+
+                &__terms {
+                    font-size: 3.2vw;
+                }
+
+                &__media {
+                    display: none;
+                }
+
+                &__close {
+                    width: 10vw;
+                    height: 10vw;
+                    font-size: 8vw;
+                }
+            }
+        }
+    }
+
+}
+
+
+.modal-window__close {
+    background-color: rgba(255, 255, 255, 0) !important;
+    display: none !important;
+}
+
+.modal-window__close.-image:after {
+    font-size: 34px;
 }

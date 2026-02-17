@@ -1,19 +1,30 @@
-const sliderServices = new Swiper('.services-slider', {
-  slidesPerView: 'auto',
-  spaceBetween: 20,
-  loop: true,
+let sliderServices = null;
 
-  navigation: {
-    nextEl: '.services-arrow-next',
-    prevEl: '.services-arrow-prev',
-  },
+function initServicesSlider() {
+  const isMobile = window.innerWidth < 768;
 
-  breakpoints: {
-    0: {
-      slidesPerView: 1,
-    },
-    600: {
+  if (isMobile && !sliderServices) {
+    sliderServices = new Swiper('.services-slider', {
       slidesPerView: 'auto',
-    }
+      spaceBetween: 16,
+      loop: true,
+      centeredSlides: true,
+
+      navigation: {
+        nextEl: '.services-arrow-next',
+        prevEl: '.services-arrow-prev',
+      },
+    });
   }
-});
+
+  if (!isMobile && sliderServices) {
+    sliderServices.destroy(true, true);
+    sliderServices = null;
+  }
+}
+
+// при загрузке
+initServicesSlider();
+
+// при ресайзе
+window.addEventListener('resize', initServicesSlider);
