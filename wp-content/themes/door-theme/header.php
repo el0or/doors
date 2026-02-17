@@ -50,7 +50,9 @@ $contacts = my_get_contacts();
             </div>
             
             <div class="mobile-contacts">
-                <a href="tel:8000000000" class="mobile-telephone">8 (000) 000-00-00</a>
+                <a class="mobile-telephone" href="<?php echo esc_url( 'tel:' . $contacts['phone1_href'] ); ?>">
+                    <?php echo esc_html( $contacts['phone1'] ); ?>
+                </a>
                 <a href="#" class="mobile-callback" id="wow-modal-id-1">Заказать звонок</a>
             </div>
             
@@ -78,9 +80,9 @@ $contacts = my_get_contacts();
         </nav>
 
         <div class="header-top-right">
-            <a href="tel:8 (000) 000-00-00" class="header-top-right__phone">
-                8 (000) 000-00-00
-            </a>
+            <a href="<?php echo esc_url( 'tel:' . $contacts['phone1_href'] ); ?>">
+                <?php echo esc_html( $contacts['phone1'] ); ?>
+              </a>
             <button class="header-top-right__callback-btn" id="wow-modal-id-1">Заказать звонок</button>
         </div>
     </div>
